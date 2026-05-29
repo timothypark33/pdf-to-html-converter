@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nvme-spec-converter"
+version = "0.1.0"
+description = "Convert NVMe PDF specs to clean HTML for reading and RAG"
+requires-python = ">=3.12"
+dependencies = [
+  "magic-pdf[full]>=0.9",
+  "htmlrag>=0.1",
+  "markdown>=3.6",
+  "beautifulsoup4>=4.12",
+  "requests>=2.31",
+  "click>=8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "pytest-mock>=3.14",
+]
+
+[project.scripts]
+nvme-spec-converter = "nvme_spec_converter.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

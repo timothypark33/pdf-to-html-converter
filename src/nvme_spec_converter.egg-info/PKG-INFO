@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: nvme-spec-converter
+Version: 0.1.0
+Summary: Convert NVMe PDF specs to clean HTML for reading and RAG
+Requires-Python: >=3.12
+Requires-Dist: magic-pdf[full]>=0.9
+Requires-Dist: htmlrag>=0.1
+Requires-Dist: markdown>=3.6
+Requires-Dist: beautifulsoup4>=4.12
+Requires-Dist: requests>=2.31
+Requires-Dist: click>=8.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.2; extra == "dev"
+Requires-Dist: pytest-mock>=3.14; extra == "dev"
