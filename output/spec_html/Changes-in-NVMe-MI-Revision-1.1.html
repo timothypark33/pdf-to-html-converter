@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changes in NVMe-MI Revision 1.1</title>
+<style>
+  body { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.5; }
+  header { border-bottom: 1px solid #ddd; margin-bottom: 2rem; padding-bottom: 1rem; }
+  .meta { color: #555; font-size: 0.95rem; }
+  .source a { overflow-wrap: anywhere; }
+  .page { margin: 2rem 0; padding-top: 1rem; border-top: 1px solid #eee; }
+  .page h2 { color: #444; font-size: 1.1rem; }
+  img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<header>
+<h1>Changes in NVMe-MI Revision 1.1</h1>
+<p class="meta">Source PDF: Changes-in-NVMe-MI-Revision-1.1.pdf · Pages: 7</p>
+<p class="source"><a href="https://nvmexpress.org/wp-content/uploads/Changes-in-NVMe-MI-Revision-1.1.pdf">Original PDF URL</a></p>
+</header>
+<main>
+<section class="page" id="page-1">
+<h2>Page 1</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:74.3pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">This change list is intended to help the reader understand changes in the NVM </span></p>
+<p style="top:88.7pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">Express</span><sup><span style="font-family:Lato,serif;font-size:8.0pt;color:#757575">&#xae;</span></sup><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575"> Management Interface Specification revision 1.1 (NVMe-MI&#x2122; revision 1.1). </span></p>
+<p style="top:118.1pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">One category of changes is new features that are optional capabilities. These features </span></p>
+<p style="top:132.5pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">may be implemented by a revision 1.1 compatible device based on market need. </span></p>
+<p style="top:161.9pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">Another category is changes from past behavior. One set of changes here includes </span></p>
+<p style="top:176.3pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">extensions of past functionality. Another set of changes is incompatible changes from </span></p>
+<p style="top:190.7pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">past behavior, or new mandatory requirements for how a feature shall be implemented </span></p>
+<p style="top:205.1pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">(where there may have been multiple reasonable interpretations of previous </span></p>
+<p style="top:219.5pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">specification language). </span></p>
+<p style="top:248.9pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">The changes included in NVMe-MI revision 1.1 were developed in NVMe</span><sup><span style="font-family:Lato,serif;font-size:8.0pt;color:#757575">&#xae;</span></sup><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575"> Technical </span></p>
+<p style="top:263.3pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">Proposals and ECNs. The documents are available at: </span></p>
+<p style="top:293.2pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#0000ff">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff"> </span></p>
+<p style="top:292.4pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#0000ff">NVMe-MI 1.1 Ratified Technical Proposals </span></p>
+<p style="top:306.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#0000ff">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff"> </span></p>
+<p style="top:305.6pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#0000ff">NVMe-MI 1.1 Ratified Errata </span></p>
+<p style="top:334.9pt;left:72.0pt;line-height:15.0pt"><b><span style="font-family:OpenSans,sans-serif;font-size:15.0pt;color:#8a8989">New Features </span></b></p>
+<p style="top:366.7pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">This section describes new features in NVMe-MI revision 1.1 </span></p>
+<p style="top:396.7pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:395.8pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Enclosure Management Architecture (optional) </span></p>
+<p style="top:409.9pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:409.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Introduces the NVMe Enclosure architectural model, adding NVMe Enclosures </span></p>
+<p style="top:423.1pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:422.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added the SES Receive and SES Send commands </span></p>
+<p style="top:436.3pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:435.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added the Management Endpoint Buffer and the MEB bit that allows support of </span></p>
+<p style="top:448.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">out-of-band NVMe-MI messages greater than 4224 bytes in size </span></p>
+<p style="top:462.7pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:461.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:475.9pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:475.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 sections 1.6, 3.1, 4.2.3, 5.4. 5.5, 5.7, 5.9, 5.10 </span></p>
+<p style="top:489.1pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:488.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Technical Proposal 6001, NVMe-MI 1.0a ECN-002 </span></p>
+<p style="top:503.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:501.7pt;left:108.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">In-band NVMe-MI mechanism (optional) </span></p>
+<p style="top:531.7pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:530.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Introduces the in-band NVMe-MI mechanism, including overall reworking of </span></p>
+<p style="top:544.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI concepts to describe both out-of-band and in-band behaviors </span></p>
+<p style="top:558.1pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:557.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:571.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:570.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1, section 1.3, 4.3 </span></p>
+<p style="top:584.5pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:583.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Technical Proposal 6002 </span></p>
+<p style="top:611.7pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:610.8pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Management of NVMe Storage Devices containing multiple NVM Subsystems (optional) </span></p>
+<p style="top:624.9pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:624.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Adds mechanisms and architecture necessary to discover and manage the </span></p>
+<p style="top:637.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">presence of NVMe Storage Devices on both muxed and shared SMBus/I2C </span></p>
+<p style="top:650.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">topologies </span></p>
+<p style="top:664.5pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:663.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added detection of new types of devices (e.g., carrier cards, PCIe switches) </span></p>
+<p style="top:677.7pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:676.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Mechanisms include: </span></p>
+<p style="top:690.9pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:690.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Topology MultiRecord Area and Element Descriptor Types (and </span></p>
+<p style="top:703.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">descriptors) </span></p>
+</div>
+
+</section><section class="page" id="page-2">
+<h2>Page 2</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:74.8pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:74.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">SMBus Reset </span></p>
+<p style="top:88.0pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:87.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Definitions for SMBus Version 3.1 </span></p>
+<p style="top:101.2pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:100.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:114.4pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:113.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 sections 1.5, 2.2, 9.2, 9.3.4 </span></p>
+<p style="top:127.6pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:126.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Technical Proposal 6003a </span></p>
+<p style="top:156.1pt;left:72.0pt;line-height:15.0pt"><b><span style="font-family:OpenSans,sans-serif;font-size:15.0pt;color:#8a8989">Feature Enhancements </span></b></p>
+<p style="top:187.9pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">This section describes optional feature enhancements which are changes from NVMe-MI </span></p>
+<p style="top:202.3pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">1.1 behavior. </span></p>
+<p style="top:232.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:231.4pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">VPD Write Cycle Reduction </span></p>
+<p style="top:245.5pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:244.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in section 8.1 </span></p>
+<p style="top:258.7pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:257.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Reduces the required VPD write cycles to 8 to enable use of OTP </span></p>
+<p style="top:271.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">technology </span></p>
+<p style="top:285.1pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:284.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:298.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:297.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 8.1 </span></p>
+<p style="top:311.5pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:310.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Technical Proposal 6004 </span></p>
+<p style="top:338.2pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575"> Remove NVMe-MI requirements on PCIe</span><sup><span style="font-family:Lato,serif;font-size:8.0pt;color:#757575">&#xae;</span></sup><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575"> Port Numbering </span></p>
+<p style="top:368.1pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:367.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in section 1.4 </span></p>
+<p style="top:381.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:380.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Removes requirement on PCIe port numbering and adds: </span></p>
+<p style="top:394.5pt;left:198.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:393.6pt;left:216.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">the PCIe Port Number field to the PCIe Port Specific Data in the </span></p>
+<p style="top:406.8pt;left:216.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">&#x2018;Port Information Data Structure&#x2019; </span></p>
+<p style="top:420.9pt;left:198.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:420.0pt;left:216.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">the Port Identifier field in the &#x2018;NVMe PCIe Port MultiRecord Area&#x2019; </span></p>
+<p style="top:434.1pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:433.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:447.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:446.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 5.7, 9.2.4 </span></p>
+<p style="top:460.5pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:459.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Technical Proposal 6006 </span></p>
+<p style="top:487.1pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575"> Form Factor and Temperature Enhancements </span></p>
+<p style="top:517.0pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:516.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Adds PCIe 4.0 specific reporting options </span></p>
+<p style="top:530.2pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:529.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Adds additional form factors to the Form Factors enumeration in the NVMe </span></p>
+<p style="top:542.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">MultiRecord Area&#x2019;s Form Factor field </span></p>
+<p style="top:556.6pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:555.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Adds optional temperature and power reporting in Appendix A </span></p>
+<p style="top:569.8pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:569.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:583.0pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:582.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 sections 5.7, 9.2, Appendix A </span></p>
+<p style="top:596.2pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:595.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Technical Proposal 6007 </span></p>
+<p style="top:622.9pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575"> Alignment with the NVM Express specification revision 1.3 </span></p>
+<p style="top:652.9pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:652.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Identifies the new Admin commands allowed over NVMe-MI as introduced in </span></p>
+<p style="top:665.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVM Express specification revision 1.3 </span></p>
+<p style="top:679.3pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:678.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Specifies Command Messages allowed during sanitize operations </span></p>
+<p style="top:692.5pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:691.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:705.7pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:704.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 6, 6.3 </span></p>
+</div>
+
+</section><section class="page" id="page-3">
+<h2>Page 3</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:74.8pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:74.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Technical Proposal 6005 </span></p>
+<p style="top:103.3pt;left:72.0pt;line-height:15.0pt"><b><span style="font-family:OpenSans,sans-serif;font-size:15.0pt;color:#8a8989">Required Changes </span></b></p>
+<p style="top:135.1pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">This section describes mandatory behavior changes required to comply with NVM </span></p>
+<p style="top:149.5pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">Express Management Interface Specification revision 1.1. </span></p>
+<p style="top:179.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:178.6pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified Architectural Model of Management Endpoints (mandatory) </span></p>
+<p style="top:192.7pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:191.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified Management Endpoint ports and the value of NVMe-MI port identifiers </span></p>
+<p style="top:205.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">for ports associated with PCIe links </span></p>
+<p style="top:219.1pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:218.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:232.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:231.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 1.4 </span></p>
+<p style="top:245.5pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:244.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-001 </span></p>
+<p style="top:272.7pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:271.8pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Removed requirement for Notify ARP Master command when ready to communicate </span></p>
+<p style="top:285.0pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">(mandatory) </span></p>
+<p style="top:299.1pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:298.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in section 2.2. </span></p>
+<p style="top:312.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:311.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Specified Notify ARP Master command to be optional </span></p>
+<p style="top:325.5pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:324.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:338.7pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:337.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 2.2 </span></p>
+<p style="top:351.9pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:351.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0a ECN-001 </span></p>
+<p style="top:379.0pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:378.2pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Fixed procedure to calculate and validate Message Integrity Checks (mandatory) </span></p>
+<p style="top:392.2pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:391.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Corrected calculation procedures for creation and validation </span></p>
+<p style="top:405.4pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:404.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:418.6pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:417.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 3.1.1 </span></p>
+<p style="top:431.8pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:431.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0a ECN-001 </span></p>
+<p style="top:459.1pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:458.2pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified Response Message Status Values (mandatory) </span></p>
+<p style="top:472.3pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:471.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Documented applicable conditions for: </span></p>
+<p style="top:485.5pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:484.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Invalid Command Opcode Error Response </span></p>
+<p style="top:498.7pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:497.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Invalid Parameter Opcode Error Response </span></p>
+<p style="top:511.9pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:511.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:525.1pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:524.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 4.1.2 </span></p>
+<p style="top:538.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:537.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-001 </span></p>
+<p style="top:565.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:564.6pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Removed incorrect description of value indicating Invalid Parameter in the Response </span></p>
+<p style="top:577.8pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Message Status (mandatory) </span></p>
+<p style="top:591.9pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:591.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:605.1pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:604.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 4.1.2.2 </span></p>
+<p style="top:618.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:617.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-001 </span></p>
+<p style="top:645.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:644.6pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Rewrote Out-of-Band message servicing model (mandatory) </span></p>
+<p style="top:658.6pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:657.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Rewrite of servicing model and clarification to Command Servicing State Diagram </span></p>
+<p style="top:671.8pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:671.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:685.0pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:684.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 4.2 </span></p>
+<p style="top:698.2pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:697.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-001 </span></p>
+</div>
+
+</section><section class="page" id="page-4">
+<h2>Page 4</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:74.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:74.0pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Fixed conflicting byte assignments of Control Primitive Specific Response fields </span></p>
+<p style="top:87.2pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">(mandatory) </span></p>
+<p style="top:101.2pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:100.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in section 4.2 </span></p>
+<p style="top:114.4pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:113.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Corrected byte assignment of multiple Control Primitive Specific Response </span></p>
+<p style="top:126.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">fields </span></p>
+<p style="top:140.8pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:140.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:154.0pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:153.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 sections 4.2 </span></p>
+<p style="top:167.2pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:166.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-003 </span></p>
+<p style="top:194.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:193.6pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Updated table of Control Primitive Specific Response values (mandatory) </span></p>
+<p style="top:207.7pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:206.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in section 4.2.1.4 </span></p>
+<p style="top:220.9pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:220.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Corrected errors in Get State Control Primitive Success Response </span></p>
+<p style="top:233.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Message descriptions. </span></p>
+<p style="top:247.3pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:246.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added Command Specific column to specify which values are independent per </span></p>
+<p style="top:259.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Command Slot within a Management Endpoint </span></p>
+<p style="top:273.7pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:272.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:286.9pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:286.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 4.2.1.4 </span></p>
+<p style="top:300.1pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:299.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-001 </span></p>
+<p style="top:327.2pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:326.3pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified the Replay Control Primitive functionality (mandatory) </span></p>
+<p style="top:340.4pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:339.5pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in section 4.2.1.5 </span></p>
+<p style="top:353.6pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:352.7pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Defined Response Replay Offset usage with the Replay Control Primitive </span></p>
+<p style="top:365.9pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">functionality </span></p>
+<p style="top:380.0pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:379.1pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:393.2pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:392.3pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 4.2.1.5 </span></p>
+<p style="top:406.4pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:405.5pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-002 </span></p>
+<p style="top:433.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:432.8pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified how to treat Controller Identifier in the in-band tunneling mechanism </span></p>
+<p style="top:446.0pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">(mandatory) </span></p>
+<p style="top:460.0pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:459.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in sections 4.3.1, 4.3.2 </span></p>
+<p style="top:473.2pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:472.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified mapping of the Controller Identifiers and Namespace Identifiers </span></p>
+<p style="top:485.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">in NVMe-MI Send Commands and NVMe-MI Receive Commands to </span></p>
+<p style="top:498.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe Admin Commands </span></p>
+<p style="top:512.8pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:512.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:526.0pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:525.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 4.3.1, 4.3.2 </span></p>
+<p style="top:539.2pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:538.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0a ECN-003 </span></p>
+<p style="top:566.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:565.6pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Made the Reset command optional and added clarification of mandatory to Reset Type </span></p>
+<p style="top:578.8pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">(optional) </span></p>
+<p style="top:592.9pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:592.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in section 5.8 </span></p>
+<p style="top:606.1pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:605.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Support for the Reset is required if the NVM Subsystem Reset feature is </span></p>
+<p style="top:618.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">supported in-band as defined in the NVM Express specification; else, it is </span></p>
+<p style="top:631.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">optional </span></p>
+<p style="top:645.7pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:644.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:658.9pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:658.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 5.8 </span></p>
+<p style="top:672.1pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:671.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-003 </span></p>
+<p style="top:699.2pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:698.3pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified Health Status Change for in-band vs. out-of-band (mandatory) </span></p>
+</div>
+
+</section><section class="page" id="page-5">
+<h2>Page 5</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:74.8pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:74.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in sections 5.2.2., 5.3 </span></p>
+<p style="top:88.0pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:87.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Configuration Set commands operate independently for in-band vs. out-</span></p>
+<p style="top:100.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">of-band </span></p>
+<p style="top:114.4pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:113.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">As supported, NVMe Storage Devices have independent copies for in-</span></p>
+<p style="top:126.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">band and out-of-band mechanisms of: </span></p>
+<p style="top:140.8pt;left:198.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:140.0pt;left:216.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Composite Controller Status; </span></p>
+<p style="top:154.0pt;left:198.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:153.2pt;left:216.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Controller Health Data Structure; and </span></p>
+<p style="top:167.2pt;left:198.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:166.4pt;left:216.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVM Subsystem Health Data Structure </span></p>
+<p style="top:180.4pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:179.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:193.6pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:192.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 5.2.2, 5.3 </span></p>
+<p style="top:206.8pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:206.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0a ECN-003 </span></p>
+<p style="top:234.1pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:233.2pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Fixed conflicting MCTP Transmission Unit Size &#x2013; NVMe Management Response </span></p>
+<p style="top:246.4pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">(mandatory) </span></p>
+<p style="top:260.5pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:259.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Fixed Reserved bit assignment in MCTP Transmission Unit Size &#x2013; NVMe </span></p>
+<p style="top:272.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Management Response </span></p>
+<p style="top:286.9pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:286.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:300.1pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:299.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 5.1.3 </span></p>
+<p style="top:313.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:312.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-003 </span></p>
+<p style="top:340.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:339.5pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Fixed SMBus/I2C Frequency (Configuration Identifier 01h) (mandatory) </span></p>
+<p style="top:353.6pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:352.7pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Fixed bit assignment of SMBus/I2C Frequency </span></p>
+<p style="top:366.8pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:365.9pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:380.0pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:379.1pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 5.2.1 </span></p>
+<p style="top:393.2pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:392.3pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-003 </span></p>
+<p style="top:420.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:419.6pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Revised Controller Health Status Poll (mandatory) </span></p>
+<p style="top:433.6pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:432.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Rewritten for clarity </span></p>
+<p style="top:446.8pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:446.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added table of Controller Health Status Changed Flags </span></p>
+<p style="top:460.0pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:459.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added figure describing Controller Health Data Structure to Controller Health </span></p>
+<p style="top:472.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Status Changed Flags Mapping </span></p>
+<p style="top:486.4pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:485.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added reset values to Controller Health Data Structure (CHDS) </span></p>
+<p style="top:499.6pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:498.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">New requirement / incompatible change in section 5.3 </span></p>
+<p style="top:512.8pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:512.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Removed incorrect statement that Maximum Response Entries </span></p>
+<p style="top:525.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">(MAXRENT) is a 0&#x2019;s based value. </span></p>
+<p style="top:539.2pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:538.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:552.4pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:551.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 sections 5.3, 5.3.1, 5.3.2 </span></p>
+<p style="top:565.6pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:564.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-003 </span></p>
+<p style="top:592.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:592.0pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Updated NVMe Admin Command Request Format and NVMe Admin Command Request </span></p>
+<p style="top:605.2pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Description (mandatory) </span></p>
+<p style="top:619.3pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:618.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Removed SQE DW8, SQE DW9 entries </span></p>
+<p style="top:632.5pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:631.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Specified that the PRP Entry 2 (PRP2) and Metadata Pointer (MPTR) fields are </span></p>
+<p style="top:644.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">reserved in NVMe Admin Commands. </span></p>
+<p style="top:658.9pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:658.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:672.1pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:671.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 6 </span></p>
+<p style="top:685.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:684.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-001 </span></p>
+</div>
+
+</section><section class="page" id="page-6">
+<h2>Page 6</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:74.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:74.0pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Corrected text describing the directionality of the PCIe I/O Read and the PCIe I/O Write </span></p>
+<p style="top:87.2pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Commands (mandatory) </span></p>
+<p style="top:101.2pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:100.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Fixed the directionality description of the Length parameter in figures 126 and </span></p>
+<p style="top:113.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">127. </span></p>
+<p style="top:127.6pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:126.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:140.8pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:140.0pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 sections 7.3, 7.4 </span></p>
+<p style="top:154.0pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:153.2pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-001 </span></p>
+<p style="top:181.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:180.4pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified usage of Invalid Parameter status code for Set Features commands that would </span></p>
+<p style="top:193.6pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">result in invalid structures (mandatory) </span></p>
+<p style="top:207.7pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:206.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified use of Invalid Parameter status codes commands that would cause the </span></p>
+<p style="top:220.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">stored Host Metadata data structure to grow larger than 4 KiB. </span></p>
+<p style="top:234.1pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:233.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:247.3pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:246.4pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 8.2.1, 8.2.2, </span></p>
+<p style="top:260.5pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:259.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-003 </span></p>
+<p style="top:287.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:286.7pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Corrected variable length of Product Info Area in VPD (mandatory) </span></p>
+<p style="top:300.8pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:299.9pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Product Info Area and MultiRecord Info Area length are Vendor Specific </span></p>
+<p style="top:314.0pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:313.1pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:327.2pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:326.3pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 9.2 </span></p>
+<p style="top:340.4pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:339.5pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-003 </span></p>
+<p style="top:367.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:366.8pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Updated the optional Product Info Area (mandatory) </span></p>
+<p style="top:380.8pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:380.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added reference to the IPMI Platform Management FRU Information Storage </span></p>
+<p style="top:393.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Definition </span></p>
+<p style="top:407.2pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:406.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Removed incorrect Byte Offset column </span></p>
+<p style="top:420.4pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:419.6pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added missing fields </span></p>
+<p style="top:433.6pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:432.8pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Redefined the Type/Length Byte Format for length fields in the Product Info Area </span></p>
+<p style="top:446.0pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">and the NVMe MultiRecord Area </span></p>
+<p style="top:460.0pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:459.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Clarified computation range of checksum </span></p>
+<p style="top:473.2pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:472.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:486.4pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:485.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 section 9.2.2, 9.2.3, 9.2.4 </span></p>
+<p style="top:499.6pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:498.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0a ECN-001 </span></p>
+<p style="top:526.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:526.0pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Corrected data in Appendix B example </span></p>
+<p style="top:540.1pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:539.2pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Corrected Dword 7 in Message Integrity Check Example 4 </span></p>
+<p style="top:553.3pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:552.4pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:566.5pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:565.6pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 Appendix B </span></p>
+<p style="top:579.7pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:578.8pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-003 </span></p>
+<p style="top:606.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#757575">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:605.9pt;left:108.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">Added Appendix C, examples of NVMe-MI messages over SMBus/I2C. </span></p>
+<p style="top:620.0pt;left:126.0pt;line-height:10.0pt"><tt><span style="font-family:Courier,monospace;font-size:10.0pt;color:#757575">o</span></tt><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:619.1pt;left:144.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">References: </span></p>
+<p style="top:633.2pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:632.3pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI revision 1.1 Appendix C </span></p>
+<p style="top:646.4pt;left:162.0pt;line-height:10.0pt"><span style="font-family:Wingdings,sans-serif;font-size:10.0pt;color:#757575">&#xf0a7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#757575"> </span></p>
+<p style="top:645.5pt;left:180.0pt;line-height:11.0pt"><span style="font-family:Lato,serif;font-size:11.0pt;color:#757575">NVMe-MI 1.0 ECN-002 </span></p>
+<p style="top:673.1pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">NVM Express</span><sup><span style="font-family:Lato,serif;font-size:8.0pt;color:#757575">&#xae;</span></sup><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">, NVMe</span><sup><span style="font-family:Lato,serif;font-size:8.0pt;color:#757575">&#xae;</span></sup><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575"> and NVMe-MI&#x2122; are registered trademarks and/or unregistered </span></p>
+<p style="top:687.5pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">trademarks of NVM Express. </span></p>
+</div>
+
+</section><section class="page" id="page-7">
+<h2>Page 7</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:74.3pt;left:72.0pt;line-height:12.0pt"><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575">PCI-SIG</span><sup><span style="font-family:Lato,serif;font-size:8.0pt;color:#757575">&#xae;</span></sup><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575"> and PCIe</span><sup><span style="font-family:Lato,serif;font-size:8.0pt;color:#757575">&#xae;</span></sup><span style="font-family:Lato,serif;font-size:12.0pt;color:#757575"> are registered trademarks and of PCI-SIG. </span></p>
+<p style="top:103.0pt;left:72.0pt;line-height:11.0pt"><span style="font-family:Calibri,sans-serif;font-size:11.0pt;color:#000000"> </span></p>
+</div>
+
+</section>
+</main>
+</body>
+</html>

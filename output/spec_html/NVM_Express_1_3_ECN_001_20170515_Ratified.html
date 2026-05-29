@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVM Express 1.3 Errata</title>
+<style>
+  body { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.5; }
+  header { border-bottom: 1px solid #ddd; margin-bottom: 2rem; padding-bottom: 1rem; }
+  .meta { color: #555; font-size: 0.95rem; }
+  .source a { overflow-wrap: anywhere; }
+  .page { margin: 2rem 0; padding-top: 1rem; border-top: 1px solid #eee; }
+  .page h2 { color: #444; font-size: 1.1rem; }
+  img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<header>
+<h1>NVM Express 1.3 Errata</h1>
+<p class="meta">Source PDF: NVM_Express_1_3_ECN_001_20170515_Ratified.pdf · Pages: 8</p>
+<p class="source"><a href="https://nvmexpress.org/wp-content/uploads/NVM_Express_1_3_ECN_001_20170515_Ratified.pdf">Original PDF URL</a></p>
+</header>
+<main>
+<section class="page" id="page-1">
+<h2>Page 1</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:734.2pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Technical input submitted to the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Workgroup is subject to the terms of the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:745.7pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Participant</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2019;s </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">agreement.  Copyright &#xa9; 2014-17 </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe&#x2122; Corporation.</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:46.4pt;left:333.1pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:104.4pt;left:433.9pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:113.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:124.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:136.7pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">LEGAL NOTICE: </span></b></p>
+<p style="top:160.2pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#xa9; Copyright 2007 - 2017 NVM Express, Inc.  ALL RIGHTS RESERVED. </span></i></b></p>
+<p style="top:171.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">This erratum to the NVM Express revision 1.2 specification is proprietary to the NVM Express, Inc. (also referred to as </span></p>
+<p style="top:182.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">&#x201c;Company&#x201d;) and/or its successors and assigns.</span><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:206.4pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">NOTICE TO USERS WHO ARE NVM EXPRESS, INC. MEMBERS</span></b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">: Members of NVM Express, Inc. have the </span></p>
+<p style="top:217.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">right to use and implement this erratum to the NVM Express revision 1.2 specification subject, however, to the </span></p>
+<p style="top:229.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">Member&#x2019;s continued compliance with the Company&#x2019;s Intellectual Property Policy and Bylaws and the Member&#x2019;s </span></p>
+<p style="top:240.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">Participation Agreement. </span></p>
+<p style="top:264.4pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">NOTICE TO NON-MEMBERS OF NVM EXPRESS, INC.</span></b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">: If you are not a Member of NVM Express, Inc. and you </span></p>
+<p style="top:275.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">have obtained a copy of this document, you only have a right to review this document or make reference to or cite this </span></p>
+<p style="top:287.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">document. Any such references or citations to this document must acknowledge NVM Express, Inc. copyright ownership </span></p>
+<p style="top:298.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">of this document. The proper copyright citation or reference is as follows:  </span><b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">&#x201c;&#xa9;</span></b><b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> 2007 - 2016 NVM Express, Inc.  ALL </span></b></p>
+<p style="top:310.4pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">RIGHTS RESERVED.&#x201d;</span></b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> When making any such citations or references to this document you are not permitted to </span></p>
+<p style="top:322.0pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">revise, alter, modify, make any derivatives of, or otherwise amend the referenced portion of this document in any way </span></p>
+<p style="top:333.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">without the prior express written permission of NVM Express, Inc.  Nothing contained in this document shall be deemed </span></p>
+<p style="top:344.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">as granting you any kind of license to implement or use this document or the specification described therein, or any of its </span></p>
+<p style="top:356.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">contents, either expressly or impliedly, or to any intellectual property owned or controlled by NVM Express, Inc., </span></p>
+<p style="top:367.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">including, without limitation, any trademarks of NVM Express, Inc. </span></p>
+<p style="top:391.7pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:415.0pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">LEGAL DISCLAIMER</span></b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">: </span></p>
+<p style="top:438.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">THIS DOCUMENT AND THE INFORMATION CONTAINED HEREIN IS PROVIDED ON AN &#x201c;</span><b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">AS IS</span></b><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">&#x201d; BASIS. TO </span></p>
+<p style="top:449.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, NVM EXPRESS, INC. (ALONG WITH THE </span></p>
+<p style="top:461.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">CONTRIBUTORS TO THIS DOCUMENT) HEREBY DISCLAIM ALL REPRESENTATIONS, WARRANTIES </span></p>
+<p style="top:472.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">AND/OR COVENANTS, EITHER EXPRESS OR IMPLIED, STATUTORY OR AT COMMON LAW, INCLUDING, </span></p>
+<p style="top:484.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A </span></p>
+<p style="top:496.0pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">PARTICULAR PURPOSE, TITLE, VALIDITY, AND/OR NONINFRINGEMENT.  </span></p>
+<p style="top:519.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">All product names, trademarks, registered trademarks, and/or servicemarks may be claimed as the property of their </span></p>
+<p style="top:530.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">respective owners. </span></p>
+<p style="top:542.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:553.9pt;left:378.1pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">NVM Express Workgroup </span></p>
+<p style="top:565.5pt;left:378.1pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">c/o Virtual, Inc. </span></p>
+<p style="top:576.9pt;left:378.1pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">401 Edgewater Place, Suite 600 </span></p>
+<p style="top:588.4pt;left:378.1pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">Wakefield, MA 01880 </span></p>
+<p style="top:599.9pt;left:378.1pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000">info@nvmexpress.org </span></p>
+<p style="top:611.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:629.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:627.7pt;left:234.1pt;line-height:12.0pt"><b><span style="font-family:Arial,sans-serif;font-size:12.0pt;color:#000000"> </span></b></p>
+<img style="position:absolute;transform:matrix(.46006847,0,-0,.46,151.94,32.59999)" src="data:image/jpeg;base64,
+/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkS
+Ew8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJ
+CQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy
+MjIyMjIyMjIyMjIyMjL/wAARCACgAkgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEA
+AAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIh
+MUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6
+Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZ
+mqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx
+8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREA
+AgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAV
+YnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hp
+anN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPE
+xcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3
++iiigAooqC5uEtrSa4cgJEhc/QDNAHzv8Wfif4i0nx1caboeqyWttaoqOqIhy/U9
+QfauG/4W949/6GO4/wC/Uf8A8TXN+INTfWPEGoai7FjcTvICfQnj9MVmUAdv/wAL
+e8e/9DHcf9+o/wD4mj/hb3j3/oY7j/v1H/8AE1xFFAH0h8D/ABN4q8VanqdzrOqz
+XVlbRKiI6IAXY5zkAdAP1r0zxP410Hwha+fq+oJExGUgX5pJPoo5/HpXzN4b+Jlx
+4O8FyaRoUATULqZpZ7yQA7OwCDucAdfyrhr/AFC71O8ku765lubiQ5eWVizH8TQB
+634q/aA1rUna38PQLpdt0E0gEkzD8flX9frXlOo6xqWsXBn1O/uryXs88rOR9Mni
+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
+fWxlTnqPTouiHDpRRRWhxn//2Q==">
+</div>
+
+</section><section class="page" id="page-2">
+<h2>Page 2</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:734.2pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Technical input submitted to the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Workgroup is subject to the terms of the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:745.7pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Participant</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2019;s </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">agreement.  Copyright &#xa9; 2014-17 </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe&#x2122; Corporation.</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:51.1pt;left:126.0pt;line-height:12.0pt"><b><span style="font-family:Arial,sans-serif;font-size:12.0pt;color:#000000"> </span></b></p>
+<p style="top:69.1pt;left:126.0pt;line-height:12.0pt"><b><span style="font-family:Arial,sans-serif;font-size:12.0pt;color:#000000">NVM Express</span></b><b><span style="font-family:Arial,sans-serif;font-size:12.0pt;color:#000000">&#x2122;</span></b><b><span style="font-family:Arial,sans-serif;font-size:12.0pt;color:#000000"> Technical Errata </span></b></p>
+<p style="top:89.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:109.4pt;left:137.1pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Errata ID </span></b></p>
+<p style="top:109.4pt;left:249.6pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">001 </span></b></p>
+<p style="top:131.5pt;left:137.1pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Revision Date </span></b></p>
+<p style="top:131.5pt;left:249.6pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">05/15/2017 </span></b></p>
+<p style="top:160.8pt;left:137.1pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Affected Spec Ver. </span></b></p>
+<p style="top:151.8pt;left:249.6pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122; </span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.3 </span></b></p>
+<p style="top:169.8pt;left:249.6pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:190.2pt;left:137.1pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Corrected Spec Ver. </span></b></p>
+<p style="top:190.2pt;left:249.6pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:210.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:228.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:246.5pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Errata Author(s) </span></b></p>
+<p style="top:266.1pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Name </span></p>
+<p style="top:266.1pt;left:266.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Company </span></p>
+<p style="top:283.6pt;left:95.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Judy Brock </span></p>
+<p style="top:283.6pt;left:266.5pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Samsung </span></p>
+<p style="top:302.0pt;left:95.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Mike Allison </span></p>
+<p style="top:302.0pt;left:266.5pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">SK Hynix </span></p>
+<p style="top:320.5pt;left:95.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Fred Knight </span></p>
+<p style="top:320.5pt;left:266.5pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NetApp </span></p>
+<p style="top:339.1pt;left:95.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">David Black </span></p>
+<p style="top:339.1pt;left:266.5pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Dell EMC </span></p>
+<p style="top:357.6pt;left:95.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Tom Friend </span></p>
+<p style="top:357.6pt;left:266.5pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Toshiba </span></p>
+<p style="top:376.1pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:394.0pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Errata Overview </span></b></p>
+<p style="top:628.7pt;left:537.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:644.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:662.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:409.4pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Clarified PRP Offset Invalid status code and the PRP Offset field includes bits 1:0. </span></p>
+<p style="top:421.0pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:432.4pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Clarified Protection Information for Compare when the check is done. </span></p>
+<p style="top:443.9pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:455.4pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Clarified the fused command error when there is a missing first fused command. </span></p>
+<p style="top:466.9pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:478.5pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Updated NQN construction example to show 223 bytes as the maximum. </span></p>
+<p style="top:490.0pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:501.4pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Many clarifications to the Reservation Notification log page, including an incompatible change to </span></p>
+<p style="top:512.9pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">address the wrap around condition. </span></p>
+<p style="top:524.4pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:535.9pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Clarified that Commit Action 03h of the Firmware Commit command may replace existing slot </span></p>
+<p style="top:547.5pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">contents before doing activation without reset. </span></p>
+<p style="top:559.0pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:570.3pt;left:93.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Overlapping Range status usage was clarified. </span></p>
+</div>
+
+</section><section class="page" id="page-3">
+<h2>Page 3</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:734.2pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Technical input submitted to the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Workgroup is subject to the terms of the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:745.7pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Participant</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2019;s </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">agreement.  Copyright &#xa9; 2014-17 </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe&#x2122; Corporation.</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:53.1pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Revision History </span></b></p>
+<p style="top:67.6pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Revision Date </span></p>
+<p style="top:67.6pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Change Description </span></p>
+<p style="top:89.8pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">04/05/2017 </span></p>
+<p style="top:88.5pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Initial draft: </span></p>
+<p style="top:98.8pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Clarify PRP Offset Invalid status, Clarify PRP Offset field definition includes bits 1:0  </span></p>
+<p style="top:113.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">4/13/2017 </span></p>
+<p style="top:113.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Integration of a few other errata items from the reflector. </span></p>
+<p style="top:131.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">4/27/2017 </span></p>
+<p style="top:131.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Refinements from 4/13 meeting. </span></p>
+<p style="top:149.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">5/3/2017 </span></p>
+<p style="top:149.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Removed a few items to ECN 002 and finished final revisions of items in ECN 001. </span></p>
+<p style="top:167.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">5/11/2017 </span></p>
+<p style="top:167.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Updates based on 5/4 meeting. </span></p>
+<p style="top:185.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">5/15/2017 </span></p>
+<p style="top:185.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Minor changes based on 5/11 meeting. </span></p>
+<p style="top:203.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:203.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:221.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:221.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:239.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:239.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:257.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:257.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:275.3pt;left:95.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:275.3pt;left:173.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:289.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:301.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:312.7pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:324.1pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Incompatible Changes </span></b></p>
+<p style="top:335.6pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:347.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The change to the status code &#x201c;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Command Aborted due to Missing Fused Command</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201d; indicates this status code </span></p>
+<p style="top:358.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">is returned if the previous fused command is missing. This is new functionality not required in NVMe revision </span></p>
+<p style="top:370.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.3. </span></p>
+<p style="top:381.7pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:393.2pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The behavior of the Reservation Notification Log has changed for the condition of the maximum number of log </span></p>
+<p style="top:404.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">pages has been reached. Additionally, the definition of the zero Log Page Count has been modified, where the </span></p>
+<p style="top:416.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">0h value now means that the log page is empty (where there were two conflicting interpretations before). </span></p>
+<p style="top:427.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:439.2pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The Controller ID for the Registered Controller data structure in Figure 233 has a new requirement to be FFFFh </span></p>
+<p style="top:450.7pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">if it is a dynamic controller that is not associated with a host. </span></p>
+<p style="top:462.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:473.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:485.2pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Description of Specification Changes</span></b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:502.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:514.2pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify a portion of Figure 31 (Status Code </span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Generic Command Status Values) as shown below: </span></i></b></p>
+<p style="top:525.7pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:543.1pt;left:194.3pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 31: Status Code </span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Generic Command Status Values </span></b></p>
+<p style="top:561.4pt;left:117.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Value</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:561.4pt;left:343.9pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:573.1pt;left:122.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">. . . </span></p>
+<p style="top:572.8pt;left:173.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">. . . </span></b></p>
+<p style="top:584.3pt;left:121.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">13h </span></p>
+<p style="top:584.1pt;left:173.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">PRP Offset Invalid: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The Offset field for a PRP entry is invalid.  This may occur when there is a </span></p>
+<p style="top:594.8pt;left:173.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">PRP entry with a non-zero offset after the first entry </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">or when the Offset field in any PRP entry is not </span></p>
+<p style="top:605.1pt;left:173.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Dword aligned (i.e., bits 1:0 are not cleared to 00b)</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">. </span></p>
+<p style="top:616.4pt;left:122.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">. . . </span></p>
+<p style="top:616.2pt;left:173.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">. . .</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:627.9pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:639.4pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:650.9pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify a portion of Figure 14 (PRP Entry </span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Page Base Address and Offset) as shown below: </span></i></b></p>
+<p style="top:662.3pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+</div>
+
+</section><section class="page" id="page-4">
+<h2>Page 4</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:734.2pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Technical input submitted to the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Workgroup is subject to the terms of the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:745.7pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Participant</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2019;s </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">agreement.  Copyright &#xa9; 2014-17 </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe&#x2122; Corporation.</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:46.5pt;left:204.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 14: PRP Entry </span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Page Base Address and Offset </span></b></p>
+<p style="top:64.6pt;left:129.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bit </span></b></p>
+<p style="top:64.6pt;left:168.4pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:117.3pt;left:123.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">63:02 </span></p>
+<p style="top:127.7pt;left:123.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">63:00</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:75.6pt;left:168.4pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Page Base Address and Offset (PBAO):  </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field indicates the 64-bit physical memory page </span></p>
+<p style="top:86.2pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">address.  The lower bits (</span><i><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">n</span></i><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">:2 n:0</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">) of this field indicate the offset within the memory page.  If the </span></p>
+<p style="top:96.6pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">memory page size is 4KB, then bits </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">11:02 11:00</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> form the Offset; if the memory page size is 8KB, </span></p>
+<p style="top:106.9pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">then bits </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">12:02 12:00</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> form the Offset, etc.  If this entry is not the first PRP entry in the command </span></p>
+<p style="top:117.3pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">or a PRP List pointer in a command, then the Offset portion of this field shall be cleared to 0h. </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">The </span></p>
+<p style="top:127.7pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Offset shall be Dword aligned, indicated by bits 1:0 being cleared to 00b.  </span></p>
+<p style="top:138.0pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000"> </span></p>
+<p style="top:148.3pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">NOTE: The controller shall operate as if bits 1:0 are cleared to 00b. However, the controller is not </span></p>
+<p style="top:158.7pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">required to check that bits 1:0 are cleared to 00b. The controller may report an error of PRP Offset </span></p>
+<p style="top:169.1pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Invalid if bits 1:0 are not cleared to 00b.</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">  </span></p>
+<p style="top:180.1pt;left:123.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">01:00 </span></p>
+<p style="top:180.1pt;left:168.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Reserved</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000"> </span></b></p>
+<p style="top:197.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:214.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:232.3pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify Figure 13 (below) to show the &#x2018;Offset&#x2019; field extending through bits 1:0, removing the &#x2018;0 | 0&#x2019; fields </span></i></b></p>
+<p style="top:243.8pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">in the right portion of the figure. </span></i></b></p>
+<p style="top:261.4pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:278.9pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">BEFORE: </span></i></b></p>
+<p style="top:302.9pt;left:265.5pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 13: PRP Entry Layout </span></b></p>
+<p style="top:349.3pt;left:510.8pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:364.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:382.1pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">AFTER: </span></i></b></p>
+<p style="top:406.1pt;left:265.5pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 13: PRP Entry Layout </span></b></p>
+<p style="top:452.5pt;left:510.8pt;line-height:10.0pt"><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:467.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:485.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:502.8pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify a portion of Figure 200 (Compare </span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Command Dword 12) as shown below: </span></i></b></p>
+<p style="top:520.3pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:537.7pt;left:229.4pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 200: Compare </span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Command Dword 12 </span></b></p>
+<p style="top:555.8pt;left:129.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bit </span></b></p>
+<p style="top:555.8pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:572.3pt;left:130.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">31 </span></p>
+<p style="top:567.0pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Limited Retry (LR): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">If set to &#x2018;1&#x2019;, the controller should apply limited retry efforts.   If cleared to &#x2018;0&#x2019;, </span></p>
+<p style="top:577.5pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">the controller should apply all available error recovery means to retrieve the data for comparison. </span></p>
+<p style="top:593.7pt;left:130.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">30 </span></p>
+<p style="top:588.3pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Force Unit Access (FUA): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field specifies that the data read shall be read from non-volatile </span></p>
+<p style="top:599.0pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">media.   </span></p>
+<p style="top:625.5pt;left:123.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">29:26 </span></p>
+<p style="top:609.8pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Protection Information Field (PRINFO): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Specifies the protection information action and check </span></p>
+<p style="top:620.1pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">field, as defined in </span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Error! Reference source not found.</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">.  The Protection Information Action </span></p>
+<p style="top:630.8pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">(PRACT)  field shall be cleared to &#x2018;0&#x2019;.</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">If the Protection Information Check (PRCHK) field is non-</span></p>
+<p style="top:641.1pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">zero, a check is performed on the logical block read from NVM (refer to section 8.3.1.4).</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:652.2pt;left:123.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">25:16 </span></p>
+<p style="top:652.2pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:668.5pt;left:123.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">15:00</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:663.1pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Number of Logical Blocks (NLB):</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> This field specifies the number of logical blocks to be </span></p>
+<p style="top:673.7pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">compared.  This is a 0&#x2019;s based value.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:690.9pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:341.6pt;left:427.4pt;line-height:9.9pt"><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">Offset</span></p>
+<p style="top:341.6pt;left:230.6pt;line-height:9.9pt"><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">Page Base Address</span></p>
+<p style="top:324.1pt;left:162.5pt;line-height:9.9pt"><b><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">63</span></b></p>
+<p style="top:324.1pt;left:500.6pt;line-height:9.9pt"><b><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">0</span></b></p>
+<p style="top:324.1pt;left:392.8pt;line-height:9.9pt"><b><i><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">n</span></i></b></p>
+<p style="top:342.6pt;left:492.3pt;line-height:7.9pt"><span style="font-family:Arial,sans-serif;font-size:7.9pt;color:#000000">0 0</span></p>
+<p style="top:324.1pt;left:371.4pt;line-height:9.9pt"><b><i><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">n+1</span></i></b></p>
+<p style="top:444.9pt;left:427.4pt;line-height:9.9pt"><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">Offset</span></p>
+<p style="top:444.9pt;left:230.6pt;line-height:9.9pt"><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">Page Base Address</span></p>
+<p style="top:427.3pt;left:162.5pt;line-height:9.9pt"><b><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">63</span></b></p>
+<p style="top:427.3pt;left:500.6pt;line-height:9.9pt"><b><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">0</span></b></p>
+<p style="top:427.3pt;left:392.8pt;line-height:9.9pt"><b><i><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">n</span></i></b></p>
+<p style="top:445.8pt;left:492.3pt;line-height:7.9pt"><span style="font-family:Arial,sans-serif;font-size:7.9pt;color:#000000">0 0</span></p>
+<p style="top:427.3pt;left:371.4pt;line-height:9.9pt"><b><i><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">n+1</span></i></b></p>
+<img style="position:absolute;transform:matrix(1.3333334,0,0,1.3333334,540.3334,589)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAHcAAAATCAYAAACqXJLGAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAiklEQVR4nO3WzQqCUABE4Xn/pxEicFObSEoigiJcJIk3yv4kLmKR
+i6nnGGbxPcHZHHTvgaYJsf/SNOEZPzRNaNqepgnh3tE0obxEmiYU4UXThO2xpWnC
++vCgacKyuNE0YbZraJow2ZxpmpCuTjRNGC1qmiYk84qmyXGFYZwHmiZM/1dlmpDt
+rzRNP30NmhqJKttXAAAAAElFTkSuQmCC">
+<p style="top:441.6pt;left:436.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Offset </span></p>
+</div>
+
+</section><section class="page" id="page-5">
+<h2>Page 5</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:734.2pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Technical input submitted to the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Workgroup is subject to the terms of the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:745.7pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Participant</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2019;s </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">agreement.  Copyright &#xa9; 2014-17 </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe&#x2122; Corporation.</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:46.6pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify a portion of Figure 31 as shown below: </span></i></b></p>
+<p style="top:64.2pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:76.1pt;left:121.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">09h </span></p>
+<p style="top:75.8pt;left:173.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Command Aborted due to Failed Fused Command:</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> The command was aborted due to the other </span></p>
+<p style="top:86.4pt;left:173.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">command in a fused operation failing. </span></p>
+<p style="top:97.8pt;left:121.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">0Ah </span></p>
+<p style="top:97.6pt;left:173.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Command Aborted due to Missing Fused Command: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">The command was aborted due to the </span></p>
+<p style="top:108.1pt;left:173.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">companion fused command not being found as the subsequent Submission Queue entry</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">. </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">The </span></p>
+<p style="top:118.5pt;left:173.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Submission Queue does not contain the first command followed by the second command for a </span></p>
+<p style="top:128.8pt;left:173.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Fused Operation (refer to Figure 10).</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:139.7pt;left:121.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">0Bh </span></p>
+<p style="top:139.5pt;left:173.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Invalid Namespace or Format: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The namespace or the format of that namespace is invalid. </span></p>
+<p style="top:156.6pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:174.1pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:191.6pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify Figure 254 (NQN Construction for Older NVM Subsystems) as shown below: </span></i></b></p>
+<p style="top:209.1pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:226.4pt;left:195.5pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 254: NQN Construction for Older NVM Subsystems </span></b></p>
+<p style="top:244.5pt;left:138.9pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bytes </span></b></p>
+<p style="top:244.5pt;left:199.5pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:261.0pt;left:139.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">26:00 </span></p>
+<p style="top:255.6pt;left:199.5pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">NQN Starting String (NSS): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Contains the 27 letter ASCII string </span></p>
+<p style="top:266.2pt;left:199.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">&#x201c;nqn.2014.08.org.nvmexpress:&#x201d;.</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:282.5pt;left:139.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">30:27 </span></p>
+<p style="top:277.1pt;left:199.5pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">PCI Vendor ID (VID): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Contains the company vendor identifier that is assigned by the </span></p>
+<p style="top:287.7pt;left:199.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">PCI SIG as a hexadecimal ASCII string.   </span></p>
+<p style="top:304.0pt;left:139.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">34:31 </span></p>
+<p style="top:298.5pt;left:199.5pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">PCI Subsystem Vendor ID (SSVID): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Contains the company vendor identifier that is </span></p>
+<p style="top:309.2pt;left:199.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">assigned by the PCI SIG for the subsystem as a hexadecimal ASCII string.  </span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:325.4pt;left:139.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">54:35 </span></p>
+<p style="top:320.0pt;left:199.5pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Serial Number (SN):</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> Contains the serial number for the NVM subsystem that is </span></p>
+<p style="top:330.5pt;left:199.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">assigned by the vendor as an ASCII string.   </span></p>
+<p style="top:346.8pt;left:139.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">94:55 </span></p>
+<p style="top:341.4pt;left:199.5pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Model Number (MN): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Contains the model number for the NVM subsystem that is </span></p>
+<p style="top:352.0pt;left:199.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">assigned by the vendor as an ASCII string.   </span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:363.2pt;left:137.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">255:95 </span></p>
+<p style="top:373.5pt;left:137.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">222:95</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:368.1pt;left:199.5pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Padding (PAD): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Contains spaces (ASCII character 20h). </span></p>
+<p style="top:390.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:402.1pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:413.6pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify section 5.14.1.9.1 (Reservation Notification) as shown below: </span></i></b></p>
+<p style="top:425.2pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:442.7pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">The Reservation Notification log page reports one log page from a time ordered queue of reservation notification </span></p>
+<p style="top:454.2pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">log pages, if available. </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">A </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">new </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Reservation Notification log page is created </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">and added to the end of the queue </span></p>
+<p style="top:465.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">of reservation notifications </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">whenever an unmasked reservation notification occurs on any namespace that is </span></p>
+<p style="top:477.1pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">attached to the controller. The Get Log Page command:</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000"> </span></p>
+<p style="top:495.4pt;left:111.0pt;line-height:10.0pt"><span style="font-family:Symbol,sans-serif;font-size:10.0pt;color:#ff0000">&#xf0b7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000"> </span></p>
+<p style="top:495.4pt;left:129.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">returns a data buffer containing a log page corresponding to </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">the oldest log page in the</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">a single </span></p>
+<p style="top:506.8pt;left:129.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">reservation notification</span><span style="font-family:Times New Roman,serif;font-size:10.0pt;color:#000000"> </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">queue (i.e., the log page containing the lowest Log Page Count field; </span></p>
+<p style="top:518.3pt;left:129.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">accounting for wrapping); and </span></p>
+<p style="top:536.5pt;left:111.0pt;line-height:10.0pt"><span style="font-family:Symbol,sans-serif;font-size:10.0pt;color:#000000">&#xf0b7;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:536.5pt;left:129.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">removes that Reservation Notification log page from the queue</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">.  </span></p>
+<p style="top:554.1pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">If there are no available Reservation Notification log page entries when a Get Log command is issued, then an </span></p>
+<p style="top:565.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">empty log page (i.e., all fields in the log page set to zero) shall be returned. </span></p>
+<p style="top:583.0pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">If the controller is unable to store a reservation notification in the Reservation Notification log due to the size of </span></p>
+<p style="top:594.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">the queue, that reservation notification is lost.  If a reservation notification is lost, then the controller shall </span></p>
+<p style="top:606.1pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">increment the Log Page Count field of the last reservation notification in the queue (i.e., the Log Page Count </span></p>
+<p style="top:617.6pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">field in the last reservation notification in the queue shall </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">contain the value associated with the most recent </span></p>
+<p style="top:629.0pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">reservation notification that has been lost). </span></p>
+<p style="top:646.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">&lt; ADD BLANK LINE &gt; </span></p>
+<p style="top:664.0pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The format of the log page is defined in Figure 103. This log page is global to the controller. </span></p>
+<p style="top:681.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+</div>
+
+</section><section class="page" id="page-6">
+<h2>Page 6</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:734.2pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Technical input submitted to the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Workgroup is subject to the terms of the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:745.7pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Participant</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2019;s </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">agreement.  Copyright &#xa9; 2014-17 </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe&#x2122; Corporation.</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:46.5pt;left:199.1pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 103: Get Log Page </span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Reservation Notification Log </span></b></p>
+<p style="top:64.6pt;left:119.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bytes </span></b></p>
+<p style="top:64.6pt;left:163.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:117.3pt;left:120.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">07:00 </span></p>
+<p style="top:75.6pt;left:163.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Log Page Count: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This is a 64-bit incrementing Reservation Notification log page count, indicating </span></p>
+<p style="top:86.3pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">a unique identifier </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">(modulo 64-bit) </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">for this notification. The count starts at 0h following a controller </span></p>
+<p style="top:96.6pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">reset, is incremented </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">with each unique log entry for every event that causes a reservation </span></p>
+<p style="top:106.9pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">notification regardless of whether that notification is added to the queue</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">, and rolls over to </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">zero one </span></p>
+<p style="top:117.3pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">when the maximum count is reached and a </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">new </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">log page is created. </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">If there are no Reservation </span></p>
+<p style="top:127.7pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Notification log pages to return (i.e., the queue of reservation log pages is empty), then this field </span></p>
+<p style="top:138.0pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">shall return the value 0h. Subsequent reservation notifications continue incrementing  this unique </span></p>
+<p style="top:148.3pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">identifier from the last non-zero value (i.e., the value that identified the previous Reservation </span></p>
+<p style="top:158.7pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Notification log page). </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">A value of 0h indicates </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">an empty log entry the log page is empt</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">y. </span></p>
+<p style="top:235.6pt;left:127.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">08 </span></p>
+<p style="top:169.6pt;left:163.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reservation Notification Log Page Type: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field indicates the Reservation Notification type </span></p>
+<p style="top:180.1pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">described by this log page. </span></p>
+<p style="top:190.5pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:201.1pt;left:235.7pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Value </span></b></p>
+<p style="top:201.1pt;left:284.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Definition </span></b></p>
+<p style="top:212.2pt;left:245.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">0 </span></p>
+<p style="top:228.6pt;left:221.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:246.1pt;left:221.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:214.2pt;left:284.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Empty Log Page: Get Log Page command was </span></p>
+<p style="top:224.5pt;left:284.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">processed when no unread Reservation Notification </span></p>
+<p style="top:234.9pt;left:284.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">log pages were available. All the fields of an empty </span></p>
+<p style="top:245.2pt;left:284.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">log page shall have a value of zero. </span></p>
+<p style="top:258.0pt;left:245.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">1 </span></p>
+<p style="top:258.0pt;left:284.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Registration Preempted </span></p>
+<p style="top:269.0pt;left:245.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">2 </span></p>
+<p style="top:269.0pt;left:284.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reservation Released </span></p>
+<p style="top:279.8pt;left:245.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">3 </span></p>
+<p style="top:279.8pt;left:284.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reservation Preempted </span></p>
+<p style="top:290.7pt;left:236.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">255:4 </span></p>
+<p style="top:290.7pt;left:284.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:301.2pt;left:163.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">  </span></b></p>
+<p style="top:328.1pt;left:127.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">09 </span></p>
+<p style="top:312.3pt;left:163.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Number of Available Log Pages: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field indicates the number of additional available </span></p>
+<p style="top:323.0pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reservation Notification log pages (i.e., the number of unread log pages not counting this one). If </span></p>
+<p style="top:333.3pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">there are more than 255 additional available log pages, then a value of 255 is returned. A value of </span></p>
+<p style="top:343.6pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">zero indicates that there are no additional available log pages.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:354.8pt;left:120.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">11:10 </span></p>
+<p style="top:354.8pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:371.0pt;left:120.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">15:12 </span></p>
+<p style="top:365.6pt;left:163.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Namespace ID: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field indicates the namespace ID of the namespace associated with the </span></p>
+<p style="top:376.1pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reservation Notification described by this log page.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:387.3pt;left:120.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">63:16 </span></p>
+<p style="top:387.3pt;left:163.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:404.4pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:415.9pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:427.5pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify Figure 233 (Registered Controller Data Structure) as shown below:  </span></i></b></p>
+<p style="top:439.0pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:456.4pt;left:218.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 233: Registered Controller Data Structure </span></b></p>
+<p style="top:474.4pt;left:129.4pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bytes </span></b></p>
+<p style="top:474.4pt;left:173.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:511.6pt;left:135.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">1:0 </span></p>
+<p style="top:485.5pt;left:173.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Controller ID (CNTLID): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field contains the controller ID (i.e., the value of the CNTLID field </span></p>
+<p style="top:496.0pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">in the Identify Controller data structure) of the controller whose status is reported in this data </span></p>
+<p style="top:506.5pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">structure. </span></p>
+<p style="top:516.8pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:527.1pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">If the controller is a dynamic controller (refer to the NVMe over Fabrics specification) that is not </span></p>
+<p style="top:537.4pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">associated with a host, then the Controller ID field shall be set to FFFFh.</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:581.2pt;left:139.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">2 </span></p>
+<p style="top:548.3pt;left:173.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reservation Status (RCSTS): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field indicates the reservation status of the controller </span></p>
+<p style="top:558.9pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">described by this data structure. </span></p>
+<p style="top:581.2pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bits 7:1 are reserved </span></p>
+<p style="top:603.7pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bit 0 is set to &apos;1&apos; if the controller is associated with a host that holds a reservation on the </span></p>
+<p style="top:614.0pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">namespace.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:625.1pt;left:135.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">7:3 </span></p>
+<p style="top:625.1pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:641.4pt;left:132.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">15:8 </span></p>
+<p style="top:636.0pt;left:173.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Host Identifier (HOSTID):</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> This field contains the 64-bit Host Identifier of the controller </span></p>
+<p style="top:646.5pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">described by this data structure.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:662.9pt;left:130.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">23:16 </span></p>
+<p style="top:657.5pt;left:173.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reservation Key (RKEY):</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> This field contains the reservation key of the host associated with </span></p>
+<p style="top:668.0pt;left:173.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">the controller described by this data structure.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:679.1pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:690.6pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+</div>
+
+</section><section class="page" id="page-7">
+<h2>Page 7</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:734.2pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Technical input submitted to the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Workgroup is subject to the terms of the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:745.7pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Participant</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2019;s </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">agreement.  Copyright &#xa9; 2014-17 </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe&#x2122; Corporation.</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:46.6pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:58.2pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify Figure 76 (Firmware Commit </span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Command Dword 10) as shown below </span></i></b></p>
+<p style="top:82.2pt;left:211.6pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 76: Firmware Commit </span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Command Dword 10 </span></b></p>
+<p style="top:100.1pt;left:129.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bit </span></b></p>
+<p style="top:100.1pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:119.5pt;left:130.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">31 </span></p>
+<p style="top:111.1pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Boot Partition ID (BPID): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Specifies the Boot Partition that shall be used for the Commit Action, if </span></p>
+<p style="top:121.8pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">applicable. </span></p>
+<p style="top:132.9pt;left:123.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">30:06 </span></p>
+<p style="top:132.9pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:270.4pt;left:123.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">05:03 </span></p>
+<p style="top:143.8pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Commit Action (CA): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field specifies the action that is taken on the image downloaded with </span></p>
+<p style="top:154.3pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">the Firmware Image Download command or on a previously downloaded and placed image.  The </span></p>
+<p style="top:164.7pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">actions are indicated in the following table. </span></p>
+<p style="top:174.7pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:185.7pt;left:232.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Value </span></b></p>
+<p style="top:185.7pt;left:280.9pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Definition </span></b></p>
+<p style="top:207.0pt;left:233.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">000b </span></p>
+<p style="top:196.7pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Downloaded image replaces </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">the existing </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">image, </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">if </span></p>
+<p style="top:207.0pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">any, in the </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">specified </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">by the </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Firmware Slot </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">field.</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> Th</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">e </span></p>
+<p style="top:217.5pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">newly placedis</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> image is not activated. </span></p>
+<p style="top:238.6pt;left:233.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">001b </span></p>
+<p style="top:228.3pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Downloaded image replaces the existing image,</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000"> if </span></p>
+<p style="top:238.6pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">any, in the</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> specified </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">by the</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> Firmware Slot </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">field</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">.  Th</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">e </span></p>
+<p style="top:248.9pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">newly placedis</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">  image is activated at the next reset. </span></p>
+<p style="top:265.0pt;left:233.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">010b </span></p>
+<p style="top:259.8pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">existing</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> image </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">in the</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> specified </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">by the</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> Firmware </span></p>
+<p style="top:270.2pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Slot </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">field</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> is activated at the next reset.   </span></p>
+<p style="top:312.0pt;left:233.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">011b </span></p>
+<p style="top:281.1pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Downloaded image replaces the existing image, if </span></p>
+<p style="top:291.4pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">any, in the specified Fimrware Slot and is then </span></p>
+<p style="top:301.7pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">activated immediately. If there is not a newly </span></p>
+<p style="top:312.0pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">downloaded image, then the existing image in the </span></p>
+<p style="top:322.4pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">specified firmware slot is activated immediately. </span></p>
+<p style="top:332.8pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">The image specified by the Firmware Slot field is </span></p>
+<p style="top:343.1pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">requested to be activated immediately without reset.</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:353.9pt;left:224.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">100-101b </span></p>
+<p style="top:353.9pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:370.0pt;left:233.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">110b </span></p>
+<p style="top:364.8pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Downloaded image replaces the Boot Partition </span></p>
+<p style="top:375.2pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">specified by the Boot Partition ID field. </span></p>
+<p style="top:391.2pt;left:233.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">111b </span></p>
+<p style="top:386.0pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Mark the Boot Partition specified in the BPID field as </span></p>
+<p style="top:396.4pt;left:280.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">active and update BPINFO.ABPID. </span></p>
+<p style="top:418.4pt;left:123.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">02:00 </span></p>
+<p style="top:407.7pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Firmware Slot  (FS): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Specifies the firmware slot that shall be used for the Commit Action, if </span></p>
+<p style="top:418.4pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">applicable.  If the value specified is 0h, then the controller shall choose the firmware slot (slot 1 </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">&#x2013;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:428.7pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">7) to use for the operation. </span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:439.8pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:451.3pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:462.7pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify a portion of section 5.12 (</span></i></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Firmware Image Download command</span></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">) as shown below: </span></i></b></p>
+<p style="top:486.3pt;left:90.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">5.12 </span></b></p>
+<p style="top:486.3pt;left:126.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Firmware Image Download command </span></b></p>
+<p style="top:503.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. . . </span></p>
+<p style="top:521.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The host software </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">shall should</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> ensure that image pieces do not have Dword ranges that overlap.  Firmware </span></p>
+<p style="top:532.8pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">portions may be submitted out of order to the controller. Host software shall submit image portions in order </span></p>
+<p style="top:544.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">when updating a Boot Partition. </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#ff0000">If ranges overlap, the controller may return an error of Overlapping Range</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. </span></p>
+<p style="top:555.9pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:567.4pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:578.9pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:590.3pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Modify a portion of Figure 176 (Format NVM </span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2013;</span></i></b><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Command Dword 10) as shown below: </span></i></b></p>
+<p style="top:601.9pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:639.9pt;left:130.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">08 </span></p>
+<p style="top:613.8pt;left:162.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Protection Information Location (PIL): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">If set to &#x2018;1&#x2019; and protection information is enabled, then </span></p>
+<p style="top:624.5pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">protection information is transferred as the first eight bytes of metadata.  If cleared to &#x2018;0&#x2019; and </span></p>
+<p style="top:634.8pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">protection information is enabled, then protection information is transferred as the last eight bytes </span></p>
+<p style="top:645.1pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">of metadata.  This setting is reported in the </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">End-to-end Data Protection Type Settings (DPS)</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:655.4pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">Formatted LBA Size </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">field of the Identify Namespace data structure </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">and is constrained by the End-</span></p>
+<p style="top:665.9pt;left:162.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#ff0000">to-end Data Protection Capabilities (DPC) field of the Identify Namespace data structure</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">. </span></p>
+<p style="top:677.0pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:688.5pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+</div>
+
+</section><section class="page" id="page-8">
+<h2>Page 8</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:734.2pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Technical input submitted to the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Workgroup is subject to the terms of the </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express&#x2122;</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:745.7pt;left:90.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Participant</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2019;s </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">agreement.  Copyright &#xa9; 2014-17 </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe&#x2122; Corporation.</span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:46.6pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:58.2pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:69.7pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+<p style="top:81.1pt;left:90.0pt;line-height:10.0pt"><b><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></b></p>
+</div>
+
+</section>
+</main>
+</body>
+</html>

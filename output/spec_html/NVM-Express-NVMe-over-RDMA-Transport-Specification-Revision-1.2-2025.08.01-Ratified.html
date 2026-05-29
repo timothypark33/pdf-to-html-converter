@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVMe over RDMA Transport Specification</title>
+<style>
+  body { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.5; }
+  header { border-bottom: 1px solid #ddd; margin-bottom: 2rem; padding-bottom: 1rem; }
+  .meta { color: #555; font-size: 0.95rem; }
+  .source a { overflow-wrap: anywhere; }
+  .page { margin: 2rem 0; padding-top: 1rem; border-top: 1px solid #eee; }
+  .page h2 { color: #444; font-size: 1.1rem; }
+  img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<header>
+<h1>NVMe over RDMA Transport Specification</h1>
+<p class="meta">Source PDF: NVM-Express-NVMe-over-RDMA-Transport-Specification-Revision-1.2-2025.08.01-Ratified.pdf · Pages: 16</p>
+<p class="source"><a href="https://nvmexpress.org/wp-content/uploads/NVM-Express-NVMe-over-RDMA-Transport-Specification-Revision-1.2-2025.08.01-Ratified.pdf">Original PDF URL</a></p>
+</header>
+<main>
+<section class="page" id="page-1">
+<h2>Page 1</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:79.4pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:96.9pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:114.3pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:131.9pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:149.4pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:166.9pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:184.4pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<img style="position:absolute;transform:matrix(.4812903,0,-0,.4811111,503.36006,279.92005)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAHwAAACQCAYAAADKmA9HAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAABE0lEQVR4nO3RsQkAQRDEsO2/6f8mDiawAuUG3919pMwDMBzDMRzD
+MRzD2+YBGI7hGI7hGI7hbfMADMdwDMdwDMfwtnkAhmM4hmM4hmN42zwAwzEcwzEc
+wzG8bR6A4RiO4RiO4RjeNg/AcAzHcAzHcAxvmwdgOIZjOIZjOIa3zQMwHMMxHMMx
+HMPb5gEYjuEYjuEYjuFt8wAMx3AMx3AMx/C2eQCGYziGYziGY3jbPADDMRzDMRzD
+MbxtHoDhGI7hGI7hGN42D8BwDMdwDMdwDG+bB2A4hmM4hmM4hrfNAzAcwzEcwzEc
+w9vmARiO4RiO4RiO4W3zAAzHcAzHcAzH8LZ5AIZjOIZjOIZjeNs8AMMxnCd+SFZ+
+TBd1u6YAAAAASUVORK5CYII=">
+<p style="top:248.9pt;left:416.5pt;line-height:24.0pt"><b><span style="font-family:Arial,sans-serif;font-size:24.0pt;color:#000000"> </span></b></p>
+<img style="position:absolute;transform:matrix(.47989119,0,-0,.47790576,57.04001,312.88008)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAt8AAAC/CAYAAAAmYbC3AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAEBUlEQVR4nO3OIQHAQBAEsfNvunXxCyYgPHd3HwAA8MQ8AAAAFfMA
+AABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMA
+AFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAA
+QMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAA
+FfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABU
+zAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAx
+DwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8
+AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMA
+AABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMA
+AFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAA
+QMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAA
+FfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABU
+zAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAx
+DwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8
+AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMA
+AABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMA
+AFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAA
+QMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAA
+FfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABU
+zAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAx
+DwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAABUzAMAAFAxDwAAQMU8
+AAAAFfMAAABUzAMAAFAxDwAAQMU8AAAAFfMAAAAk/C5bXJ65GDTjAAAAAElFTkSu
+QmCC">
+<p style="top:289.9pt;left:205.2pt;line-height:26.0pt"><span style="font-family:Arial,sans-serif;font-size:26.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:15.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:26.0pt;color:#000000"> </span></p>
+<img style="position:absolute;transform:matrix(.47973336,0,-0,.47790576,-25.959992,384.24006)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA4QAAAC/CAYAAACmGxLIAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAEZElEQVR4nO3OIQEAMAwEsfdvepNxoAHh2bYHAADASXkAAACARh4A
+AACgkQcAAABo5AEAAAAaeQAAAIBGHgAAAKCRBwAAAGjkAQAAABp5AAAAgEYeAAAA
+oJEHAAAAaOQBAAAAGnkAAACARh4AAACgkQcAAABo5AEAAAAaeQAAAIBGHgAAAKCR
+BwAAAGjkAQAAABp5AAAAgEYeAAAAoJEHAAAAaOQBAAAAGnkAAACARh4AAACgkQcA
+AABo5AEAAAAaeQAAAIBGHgAAAKCRBwAAAGjkAQAAABp5AAAAgEYeAAAAoJEHAAAA
+aOQBAAAAGnkAAACARh4AAACgkQcAAABo5AEAAAAaeQAAAIBGHgAAAKCRBwAAAGjk
+AQAAABp5AAAAgEYeAAAAoJEHAAAAaOQBAAAAGnkAAACARh4AAACgkQcAAABo5AEA
+AAAaeQAAAIBGHgAAAKCRBwAAAGjkAQAAABp5AAAAgEYeAAAAoJEHAAAAaOQBAAAA
+GnkAAACARh4AAACgkQcAAABo5AEAAAAaeQAAAIBGHgAAAKCRBwAAAGjkAQAAABp5
+AAAAgEYeAAAAoJEHAAAAaOQBAAAAGnkAAACARh4AAACgkQcAAABo5AEAAAAaeQAA
+AIBGHgAAAKCRBwAAAGjkAQAAABp5AAAAgEYeAAAAoJEHAAAAaOQBAAAAGnkAAACA
+Rh4AAACgkQcAAABo5AEAAAAaeQAAAIBGHgAAAKCRBwAAAGjkAQAAABp5AAAAgEYe
+AAAAoJEHAAAAaOQBAAAAGnkAAACARh4AAACgkQcAAABo5AEAAAAaeQAAAIBGHgAA
+AKCRBwAAAGjkAQAAABp5AAAAgEYeAAAAoJEHAAAAaOQBAAAAGnkAAACARh4AAACg
+kQcAAABo5AEAAAAaeQAAAIBGHgAAAKCRBwAAAGjkAQAAABp5AAAAgEYeAAAAoJEH
+AAAAaOQBAAAAGnkAAACARh4AAACgkQcAAABo5AEAAAAaeQAAAIBGHgAAAKCRBwAA
+AGjkAQAAABp5AAAAgEYeAAAAoJEHAAAAaOQBAAAAGnkAAACARh4AAACgkQcAAABo
+5AEAAAAaeQAAAIBGHgAAAKCRBwAAAGjkAQAAABp5AAAAgEYeAAAAoJEHAAAAaOQB
+AAAAGnkAAACARh4AAACgkQcAAABo5AEAAAAaeQAAAIBGHgAAAKCRBwAAAGjkAQAA
+ABp5AAAAgEYeAAAAoJEHAAAAaOQBAAAAGnkAAACARh4AAACgkQcAAABo5AEAAAAa
+eQAAAIBGHgAAAKCRBwAAAGjkAQAAABp5AAAAgEYeAAAAoJEHAAAAaOQBAAAAGnkA
+AACARh4AAACgkQcAAABo5AEAAAAaeQAAAIBGHgAAAKCRBwAAAGjkAQAAABp5AAAA
+gEYeAAAAoJEHAAAAaOQBAAAAGnkAAACARh4AAACgkQcAAABo5AEAAAAaeQAAAIBG
+HgAAAKCRBwAAAGjkAQAAABp5AAAAgEYeAAAAIPAB7DADuMqk4akAAAAASUVORK5CYII=">
+<p style="top:343.4pt;left:175.6pt;line-height:26.0pt"><span style="font-family:Arial,sans-serif;font-size:26.0pt;color:#000000">NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:15.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:26.0pt;color:#000000"> over RDMA </span></p>
+<img style="position:absolute;transform:matrix(.47992767,0,-0,.47790576,-129.03998,455.76)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAABFIAAAC/CAYAAADdL/hFAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAFJUlEQVR4nO3OoQ3AQBAEseu/6aSFZ6uRDMx9d/cBAAAA8GQeAAAA
+AKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAA
+oGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACA
+inkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq
+5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiY
+BwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIe
+AAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkA
+AAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEA
+AACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAA
+AAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAA
+AKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAA
+oGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACA
+inkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq
+5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiY
+BwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIe
+AAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkA
+AAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEA
+AACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAA
+AAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAA
+AKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAA
+oGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACA
+inkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq
+5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiY
+BwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIe
+AAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkA
+AAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEA
+AACAinkAAAAAoGIeAAAAAKiYBwAAAAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAA
+AAAq5gEAAACAinkAAAAAoGIeAAAAAKiYBwAAAAASfvdKJP05DFFbAAAAAElFTkSu
+QmCC">
+<p style="top:397.1pt;left:138.4pt;line-height:26.0pt"><span style="font-family:Arial,sans-serif;font-size:26.0pt;color:#000000">Transport Specification </span></p>
+<p style="top:443.2pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:460.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:478.2pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:496.2pt;left:265.1pt;line-height:14.0pt"><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000">Revision 1.2 </span></b></p>
+<p style="top:518.3pt;left:256.2pt;line-height:14.0pt"><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000">July 30th, 2025 </span></b></p>
+<p style="top:539.9pt;left:306.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:557.4pt;left:306.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:575.0pt;left:306.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:592.4pt;left:306.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:609.9pt;left:306.0pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></i></p>
+<p style="top:627.4pt;left:198.4pt;line-height:10.0pt"><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Please send comments to </span></i><i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">info@nvmexpress.org</span></i><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:650.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<img style="position:absolute;transform:matrix(1.0185468,0,-0,1.0183333,263.94004,276.05339)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAASEAAABQCAYAAABWFMPLAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAKQUlEQVR4nO2dzW4cRRDH1wkQoqBE5MPxRxIrNuIJuPEkEQdOKCIi
+stdIPAVH7hy4ccklkC+j5ciNIzciJCDZODzDsjU7Pds7ruru6emZGrv/h58S2eOe
+6t6p/1RXV/eORqPRDAAAFFE3AACQN+oGAADyRt0AAEDeqBsAAMgbdQMAAHmjbgAA
+IG/UDQAA5I26AQCAvFE3AACQN+oGAADyRt0AAEDeqBsAAMgbdQMAAHmjbgAAIG/U
+DQAA5I26AQCAvFE3AACQN+oGAADyRt0AAEDeqBsAAMgbdQMAAHmjbgAAIG/UDQAA
+5I26AQCAvFE3AACQN+oGAADyRt0AAEDeqBsAAMgbdQMAAHmjbgAAIG/UDQAA5I26
+AQCAvFE3AACQN+oGAADyRt0AAEDeqBsAAMgbdQMAAHmjbgAAIG/UDQCgUyZzXt3c
+qXi9uTP77OIHrdu9d+ny7L9bHyXj7dbuKtt3Z8ebS95s7q70459rO+pjmwh1AwBo
+zO1z51cc9LjmwD6H//TCxdY2fPfhelIRaoPp//H2XjEeU0uwXt64of55eVA3AIDG
+fHP5arTD/jt31Atra61t+H1jR118GkVa26VQzUWKosG/bwwmklI3AJwhXq8vpzwm
+Snm7uWdFKXuzT957v/V9nq3finbGH69vtb7/pdHaytQoBIpOVqK3Koq7uxLFHc/H
+SFOcyNaenxv9BxecLiifspq/CHeaP+fXt73/lXPnrGnInuW8q05uC8BkAOPWlJdX
+rlT2vzECZglWl2JF0zrKSb3a2ins6Liv+oMNThe/3rwd/XD/cG2z9f0pCtEegyFB
+06rpRhl5FuLhz4nFRkt0nw76oD+IoHvobfrT9Zut27nzzrutHuYvLl1WH4tcqKaA
+AYn6xpHSvM3XG7upoiT9wQJpoDciPXhFHmb7brVaYh4cWs1pew/fsrR5Y5rl5enW
+YpVmQEnQbKEoZvFcpJ3GUc6Ppm0tbNMfHBAOLbfaOYKFw4e96e4liEK+vXJtmZOw
+Epk95A1AQugzK14UCQWJxI0ir4hnQX9AwCqT8iGZbi2FJkVITVMp7b6BYUGCsUh4
+pxUjSqA3qE/SHwgwml1dOzf7K/HDYPPbxh31PoLhQmIUUuTZBHqWp2GrofoDAEZF
+7UqqD35lurSxyMl8vHZevY9g+BR5o8QvQoriPVGRfsdzp+keJFtkTHk+FQlq9wOc
+DYqoKPEyPy2QOPa66Xc6Z9bPn5/9MReTFZExFaxb5QrTxuktuAOnkyJxnTwi2pNe
+lvodHjKk3mYLwqOr7Qvt6nw5j4LM7ugztCsanAHomUydmyRhY7aF6Hd2KJAIUL2D
+tB2BIhZtGwHoky4KHRkh0u+oBj7BkdC2G4A+oZxjahEyyerJ8j76He2aWMGx8zPF
+vplNVP+CvCDf6UKEFkJUzSz0O5p60JoKzttyWdscCIX8DAALusgL2X5XLt3rdzQW
+Wko0u4dDBKcSm63lUZmn4NQ5ANToUoQI8sORdiebUKxUbex6jyuwD2kyGygnA7C/
+d/afz0Zf/9KcwxeLvx+/4H//8Kl8z/HRyevpZ+b3Bx6b6J50Pf1L9n/+yHEvwb4T
+bR0t+vSVw+6Q9qR7uNok+6kfti0V1Mdn82u+93+W1M5B2c5hi3YaQqmHLkWIfHmk
+7igCk9Go2hF+LBzgdFzbSImCvRoxTmU71v0nzRzvkLkf/cwWkqY2Fc4r3I8TPB8H
+DtHg7Pfad8S3RWNH7YW0eejoY6p2InnTUWJ6kCJEUc60PALCjnKQr2lBjFMR9Oau
+2mAcvRCW2luXi3C46CPaplo7JGwx7RRC9PzkWEmCGyrYNhSVNBZbRszGidppQRdL
+9IMRIXPgkp3LWey+3a2qhJGvacHDn+OddP/xsh1p+rT/ZHkN/Z9zlvq0jdqNtanu
+XCRK0W0JwhE1VjVBi40+D2s2tZ1KJ6DrqVjvIlQdtlUqKwSnYzhniAnVHzx2t2Wm
+Cz7n9NlEEZMkZga7Le6e9f6RUIVcJ9nG9cEFJxyHTL6myBPVohw70uMElq49qOXI
+qM2inSO+nZak3lXPMe0yMW2LTpFILgUHB2D1BJcvceVDXHBTsnE5JWsidpxN5EQn
+rhNyS962noS1xU1ZWCF9HD5G3FgUCWPGpvrfmLF09c21GECQQHHT5EiOa/sZu6JM
+raR56KskMgRHH0kcmr7ZDWNhqsKKxRHvCKJNjKP7hIPLB9Ud2XAQIGhcPqjptEYa
+I9fqHoc0je7x+Zn2EAFZUzEiztDiq0i2FkvmppJ4ou18YIGULzko38wSD4Q3vyQg
+nONKbXA2SY4uRV5VW4zDHzLRTajwsdOoI/dY3a9FONL40M9JWII/O4fgN2knkr4E
+iChrhIgw4yhnU9TprONYicETuwLleshDanJc05fQ3AwXCYxr4hYS5ZEAsVEQtwoV
+MV713IuvDbN8XuSHWtQ+hbYTQZ8CRDnhyfLeA3AakJaY+hnf9OOhZzXKlxANyQc9
+FBLJ9VwWe83zMkp5tnRUn5i52vNRF4Amq2tFklmYPkrTOqkdaRrakL5yQAaq67Pu
+PwCnAel4ELkMHrJyJjlrSNUw+3dW1a/Udr3YMbaeR6qYjikb4BLbZGNTMePyZ9RO
+TG1QpBB1cba0Pwo6ce70ABwHpIPNl3BbBmr4VoJc2y18IhRbg0N213Mvvm0fHAeu
+XJWwrO4cKyHBT2PYNArlVgeLsoeG7XAFmB4ovdLFt7U6BWh75QgPwwAcB6QjVX2Q
+TUhhoGtfVuyeLC7n0bQt3zQz5SqigfJaY2FK2OSzoXZCt2w0/IwXJ0109132HLQa
+xpyqSAzAcUA6QgsHQzEO1cYJQqcpJpfjEjRpf5rk9L6cSdv6IB/UlwOHIIWWAlB0
+ZGqBWooQnSLRp/iYCEgQIGIAjgPSIOU3Yp2Kq4Z2ObvUBmvT07DyAF//bCeWHF2c
+PiWoD/LtzPeNg5lG1aedElJ+LWA6VtTy9Zz/MTkgT73gAJwHpEHKb8S0RaLARglP
+ZWdnE78JbfKJn7TFRKpfSjF1NUn1kPF0RWnmSA5fgtnXjgBNv7r6Yk3fFGziH8cB
+OA9IQ6p8UFHkxy2pl29bKeIK3ZMVLUIBy/yuVbag9hpMXe3ophAR4UyfQtAdBZh2
+dFPtNWPyYdLKmeMzLr7mebt/8TERUOBYDsB5QHvo4RfzJZ6VsXHdkYXjO1auCXQG
+KZqK6R/ngPVpjGvDrR0NifvefGPlqdyu2jB5KqH8oFieL4XGtS3GcHgkCPqRWLRI
+hcV9r34txGeviLwafL4DcCDQHi6/Ecq+pxo5VFwIe0rG2SStesX0T9z2ERANxY6X
+HXm1OTRuZcNqonYsuvqWjJDpV8QXQQzAgUB7Upxj02RDquTEY097sYdupUiG29FQ
+7HjZkRe3LcQ31tx0L1U7I73kcyFA/gS0xAAcCLQnZquG7chSkaMravFNyVIeJxJ6
+DEh1vScaSrW15f6T5XSJHV9zBrRnCuprh35ebKqV+zwVjkHuR4Divxj0f1iCkhjO
+ncn5AAAAAElFTkSuQmCC">
+</div>
+
+</section><section class="page" id="page-2">
+<h2>Page 2</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:218.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:540.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:303.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">2 </span></p>
+<p style="top:73.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 is available for download at </span></p>
+<p style="top:84.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://nvmexpress.org</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. The NVM Express NVMe over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:96.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">incorporates NVM Express RDMA Transport Specification Revision 1.1, ECN127, and ECN128 (refer to </span></p>
+<p style="top:107.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://nvmexpress.org/specification/nvm-express-revision-changes</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> for details). </span></p>
+<p style="top:125.4pt;left:234.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">SPECIFICATION DISCLAIMER </span></b></p>
+<p style="top:142.9pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">LEGAL NOTICE: </span></b></p>
+<p style="top:166.4pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#xa9; Copyright 2008 to 2025 NVM Express, Inc. ALL RIGHTS RESERVED. </span></b></p>
+<p style="top:183.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">This NVMe over RDMA Transport Specification, Revision 1.2 is proprietary to the NVM Express, Inc. (also </span></p>
+<p style="top:195.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">referred to as &#x201c;Company&#x201d;) and/or its successors and assigns.</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:218.9pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NOTICE TO USERS WHO ARE NVM EXPRESS, INC. MEMBERS</span></b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">: Members of NVM Express, Inc. have </span></p>
+<p style="top:230.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">the right to use and implement this NVMe over RDMA Transport Specification, Revision 1.2 subject, </span></p>
+<p style="top:241.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">however, to the Member&#x2019;s continued compliance with the Company&#x2019;s Intellectual Property Policy and </span></p>
+<p style="top:253.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Bylaws and the Member&#x2019;s Participation Agreement.</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:277.0pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NOTICE TO NON-MEMBERS OF NVM EXPRESS, INC.</span></b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">: If you are not a Member of NVM Express, Inc. </span></p>
+<p style="top:288.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">and you have obtained a copy of this document, you only have a right to review this document or make </span></p>
+<p style="top:299.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">reference to or cite this document. Any such references or citations to this document must acknowledge </span></p>
+<p style="top:311.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express, Inc. copyright ownership of this document. The proper copyright citation or reference is as </span></p>
+<p style="top:322.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">follows: </span><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201c;&#xa9;</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> 2008 to 2025 </span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express, Inc. ALL RIGHTS RESERVED.&#x201d;</span></b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> When making any such citations </span></p>
+<p style="top:334.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">or references to this document you are not permitted to revise, alter, modify, make any derivatives of, or </span></p>
+<p style="top:346.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">otherwise amend the referenced portion of this document in any way without the prior express written </span></p>
+<p style="top:357.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">permission of NVM Express, Inc. Nothing contained in this document shall be deemed as granting you any </span></p>
+<p style="top:368.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">kind of license to implement or use this document or the specification described therein, or any of its </span></p>
+<p style="top:380.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">contents, either expressly or impliedly, or to any intellectual property owned or controlled by NVM Express, </span></p>
+<p style="top:391.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Inc., including, without limitation, any trademarks of NVM Express, Inc.</span><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:415.5pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">LEGAL DISCLAIMER</span></b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">: </span></p>
+<p style="top:438.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">THIS DOCUMENT AND THE INFORMATION CONTAINED HEREIN IS PROVIDED ON AN &#x201c;</span><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">AS IS</span></b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201d; </span></p>
+<p style="top:450.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">BASIS. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, NVM EXPRESS, INC. (ALONG </span></p>
+<p style="top:461.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">WITH THE CONTRIBUTORS TO THIS DOCUMENT) HEREBY DISCLAIM ALL REPRESENTATIONS, </span></p>
+<p style="top:473.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">WARRANTIES AND/OR COVENANTS, EITHER EXPRESS OR IMPLIED, STATUTORY OR AT </span></p>
+<p style="top:484.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">COMMON LAW, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF </span></p>
+<p style="top:496.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, VALIDITY, AND/OR </span></p>
+<p style="top:508.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NONINFRINGEMENT. </span></p>
+<p style="top:531.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">All product names, trademarks, registered trademarks, and/or servicemarks may be claimed as the property </span></p>
+<p style="top:542.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">of their respective owners. </span></p>
+<p style="top:560.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> design mark is a registered trademark of NVM Express, Inc. </span></p>
+<p style="top:571.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">PCIe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> is a registered trademark of PCI-SIG. </span></p>
+<p style="top:583.5pt;left:360.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express Workgroup </span></p>
+<p style="top:594.9pt;left:360.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">c/o VTM, Inc. </span></p>
+<p style="top:606.4pt;left:360.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3855 SW 153</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">rd</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Drive </span></p>
+<p style="top:617.9pt;left:360.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Beaverton, OR 97003 USA </span></p>
+<p style="top:629.5pt;left:360.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">info@nvmexpress.org </span></p>
+<p style="top:641.0pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:641.0pt;left:216.1pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+</div>
+
+</section><section class="page" id="page-3">
+<h2>Page 3</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:303.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3 </span></p>
+<p style="top:73.7pt;left:255.4pt;line-height:12.0pt"><b><span style="font-family:Arial,sans-serif;font-size:12.0pt;color:#000000">Table of Contents </span></b></p>
+<p style="top:94.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:94.9pt;left:92.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">I</span><span style="font-family:Arial,sans-serif;font-size:8.0pt;color:#000000">NTRODUCTION</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> ............................................................................................................. 5</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:113.3pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.1</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:113.3pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Overview ......................................................................................................................................... 5</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:124.8pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.2</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:124.8pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Scope .............................................................................................................................................. 5</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:136.3pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.3</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:136.3pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Conventions .................................................................................................................................... 5</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:147.8pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.4</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:147.8pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Definitions ....................................................................................................................................... 6</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:159.3pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.5</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:159.3pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">References ..................................................................................................................................... 7</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:178.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">2</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:178.5pt;left:92.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">T</span><span style="font-family:Arial,sans-serif;font-size:8.0pt;color:#000000">RANSPORT </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">O</span><span style="font-family:Arial,sans-serif;font-size:8.0pt;color:#000000">VERVIEW</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> .................................................................................................. 8</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:196.9pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">2.1</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:196.9pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA Command List ..................................................................................................................... 8</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:216.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:216.1pt;left:92.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">T</span><span style="font-family:Arial,sans-serif;font-size:8.0pt;color:#000000">RANSPORT </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">B</span><span style="font-family:Arial,sans-serif;font-size:8.0pt;color:#000000">INDING</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">................................................................................................... 10</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:234.5pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.1</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:234.5pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Setup &amp; Initialization ..................................................................................................................... 10</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:246.0pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.2</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:246.0pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Queue Model Instantiation ............................................................................................................ 12</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:257.5pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.3</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:257.5pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Data Transfer Model ..................................................................................................................... 13</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:269.0pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.4</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:269.0pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Keep Alive Model .......................................................................................................................... 14</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:280.6pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.5</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:280.6pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Error Handling Model .................................................................................................................... 15</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:292.0pt;left:82.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.6</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:292.0pt;left:112.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Transport Specific Content ........................................................................................................... 15</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:309.5pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:321.0pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:321.0pt;left:216.1pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+</div>
+
+</section><section class="page" id="page-4">
+<h2>Page 4</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:218.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:540.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:303.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">4 </span></p>
+<p style="top:73.7pt;left:259.7pt;line-height:12.0pt"><b><span style="font-family:Arial,sans-serif;font-size:12.0pt;color:#000000">Table of Figures </span></b></p>
+<p style="top:87.0pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 1: NVMe Family of Specifications ....................................................................................................................... 5</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:97.3pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 2: RDMA Transport Protocol Layers ................................................................................................................... 8</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:107.7pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 3: Transport Specific Address Subtype Definition for RDMA Transport ............................................................ 10</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:118.1pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 4: RDMA Transport Discovery Log Page Entry Usage by RDMA_CMS Value ................................................. 11</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:128.4pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 5: RDMA_CM_REQUEST Private Data Format ................................................................................................ 12</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:138.7pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 6: RDMA_CM_ACCEPT Private Data Format .................................................................................................. 12</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:149.1pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 7: RDMA_CM_REJECT Private Data Format ................................................................................................... 12</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:159.5pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 8: Command Sequence Using RDMA Operations ............................................................................................ 13</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:169.8pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 9: RDMA Capsule Size and SGL Mapping........................................................................................................ 14</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:180.1pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 10: SGL Descriptor Sub Types Specific to RDMA ............................................................................................ 14</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:190.5pt;left:72.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Figure 11: RDMA Transport Errors .............................................................................................................................. 15</span><span style="font-family:Calibri,sans-serif;font-size:12.0pt;color:#000000"> </span></p>
+<p style="top:207.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+</div>
+
+</section><section class="page" id="page-5">
+<h2>Page 5</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:303.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">5 </span></p>
+<p style="top:73.9pt;left:72.0pt;line-height:14.0pt"><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000">1 </span></b><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000"> Introduction</span></b><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000"> </span></b></p>
+<p style="top:101.5pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.1 </span></b></p>
+<p style="top:101.5pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Overview </span></b></p>
+<p style="top:122.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> (NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">) Base Specification defines an interface for a host to communicate with a non-</span></p>
+<p style="top:133.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">volatile memory subsystem (NVM subsystem) over a variety of memory-based transports and message-</span></p>
+<p style="top:144.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">based transports. </span></p>
+<p style="top:162.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">This document defines mappings of extensions defined in the NVM Express Base Specification to a specific </span></p>
+<p style="top:174.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe Transport: RDMA. </span></p>
+<p style="top:194.5pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.2 </span></b></p>
+<p style="top:194.5pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Scope </span></b></p>
+<p style="top:215.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 1 shows the relationship of the NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification to other </span></p>
+<p style="top:226.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">specifications within the NVMe Family of Specifications. </span></p>
+<p style="top:250.1pt;left:211.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 1: NVMe Family of Specifications </span></b></p>
+<p style="top:296.7pt;left:213.8pt;line-height:14.5pt"><span style="font-family:Arial,sans-serif;font-size:14.5pt;color:#000000">I/O Command Set Specifications</span></p>
+<p style="top:314.7pt;left:218.8pt;line-height:9.9pt"><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">(e.g., NVM, Key Value, Zoned Namespace)</span></p>
+<p style="top:415.7pt;left:240.1pt;line-height:14.4pt"><span style="font-family:Arial,sans-serif;font-size:14.4pt;color:#000000">Transport Specifications</span></p>
+<p style="top:433.6pt;left:257.1pt;line-height:9.9pt"><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">(e.g., PCIe</span><span style="font-family:Arial,sans-serif;font-size:6.8pt;color:#000000">&#xae;</span><span style="font-family:Arial,sans-serif;font-size:9.9pt;color:#000000">, RDMA, TCP)</span></p>
+<p style="top:350.1pt;left:237.1pt;line-height:18.3pt"><span style="font-family:Arial,sans-serif;font-size:18.3pt;color:#000000">NVM Express Base </span></p>
+<p style="top:372.0pt;left:264.4pt;line-height:18.3pt"><span style="font-family:Arial,sans-serif;font-size:18.3pt;color:#000000">Specification</span></p>
+<p style="top:396.9pt;left:104.1pt;line-height:14.4pt"><span style="font-family:Calibri,sans-serif;font-size:14.4pt;color:#000000">NVM Express </span></p>
+<p style="top:425.2pt;left:121.0pt;line-height:14.4pt"><span style="font-family:Calibri,sans-serif;font-size:14.4pt;color:#000000">Management Interface </span></p>
+<p style="top:395.6pt;left:138.0pt;line-height:14.4pt"><span style="font-family:Calibri,sans-serif;font-size:14.4pt;color:#000000">Specification</span></p>
+<p style="top:411.0pt;left:496.0pt;line-height:14.4pt"><span style="font-family:Calibri,sans-serif;font-size:14.4pt;color:#000000">Boot Specification</span></p>
+<p style="top:459.0pt;left:562.4pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:480.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">This specification supplements the NVM Express Base Specification. This specification defines additional </span></p>
+<p style="top:491.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">data structures, features, log pages, commands, and/or status values. This specification also defines </span></p>
+<p style="top:503.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">extensions to existing data structures, features, log pages, commands, and/or status values. This </span></p>
+<p style="top:514.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">specification defines requirements and behaviors that are specific to the RDMA transport. Functionality that </span></p>
+<p style="top:526.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">is applicable generally to NVMe or that is applicable across multiple NVMe transports is defined in the NVM </span></p>
+<p style="top:537.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Express Base Specification. </span></p>
+<p style="top:555.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">If a conflict arises among requirements defined in different specifications, then a lower-numbered </span></p>
+<p style="top:566.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">specification in the following list shall take precedence over a higher-numbered specification: </span></p>
+<p style="top:584.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1. Non-NVMe specifications </span></p>
+<p style="top:597.7pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">2. NVM Express Base Specification </span></p>
+<p style="top:610.9pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3. NVM Express Transport specifications </span></p>
+<p style="top:624.1pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">4. NVM Express I/O Command Set specifications </span></p>
+<p style="top:637.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">5. NVM Express Management Interface Specification </span></p>
+<p style="top:650.5pt;left:90.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">6. NVM Express Boot Specification </span></p>
+<p style="top:672.8pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.3 </span></b></p>
+<p style="top:672.8pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Conventions </span></b></p>
+<p style="top:693.2pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">This specification conforms to the Conventions section, Keywords section and the Byte, Word, and Dword </span></p>
+<p style="top:704.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Relationships section in the NVM Express Base Specification. </span></p>
+</div>
+
+</section><section class="page" id="page-6">
+<h2>Page 6</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:218.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:540.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:303.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">6 </span></p>
+<p style="top:73.4pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.4 </span></b></p>
+<p style="top:73.4pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Definitions </span></b></p>
+<img style="position:absolute;transform:matrix(.48142857,0,-0,.48380954,82.12001,121)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADgAAAAVCAYAAAATtC32AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAANUlEQVR4nO3PsQ0AAAzCMP5/uj0DCXnIHifJjVcfAAQE3K4+AAgI
+uF19ABAQcLv6ACAg4HAPBceTpfaNq7oAAAAASUVORK5CYII=">
+<p style="top:93.9pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:93.9pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">direct data placement </span></b></p>
+<p style="top:113.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The use of RDMA_READ or RDMA_WRITE to place data exchanged over the RDMA fabric directly into a </span></p>
+<p style="top:124.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">host or an NVM subsystem memory buffer as specified in the command. </span></p>
+<img style="position:absolute;transform:matrix(.4813559,0,-0,.48380954,81.84001,188.36003)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADsAAAAVCAYAAAD4g5b1AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAN0lEQVR4nO3PsQ0AMAzDMP//dPNCNwMJB+1ikrxD1QdgYWFhYWEX
+Vx+AhYWFhYVdXH0AFhb2vwF+aNJmbwq+ZQAAAABJRU5ErkJggg==">
+<p style="top:144.5pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:144.5pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Host Memory Buffer Address </span></b></p>
+<p style="top:163.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA Memory Key, byte offset, and byte length identify a host memory buffer within an RDMA Memory </span></p>
+<p style="top:175.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Region or Memory Window. </span></p>
+<img style="position:absolute;transform:matrix(.4840678,0,-0,.49904765,81.920009,255.88004)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADsAAAAVCAYAAAD4g5b1AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAN0lEQVR4nO3PsQ0AMAzDMP//dPNCNwMJB+1ikrxD1QdgYWFhYWEX
+Vx+AhYWFhYVdXH0AFhb2vwF+aNJmbwq+ZQAAAABJRU5ErkJggg==">
+<p style="top:195.0pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:195.0pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">in-order delivery </span></b></p>
+<p style="top:214.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The use of RDMA_SEND to deliver capsules over the RDMA fabric in the same order that the capsules </span></p>
+<p style="top:225.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">were submitted to the RDMA transport for transmission for a given Submission or Completion Queue. </span></p>
+<img style="position:absolute;transform:matrix(.48133336,0,-0,.48380954,81.08001,323.08003)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADwAAAAVCAYAAAAaX42MAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAANklEQVR4nO3PsREAMBDCMPZfOpnijwIV7q0keWPVB4CBgYGBgYF3
+qg8AAwMDAwMD71QfAL7sA7b451GkJYQwAAAAAElFTkSuQmCC">
+<p style="top:245.5pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:245.5pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Inbound RDMA Read Queue Depth (IRD) </span></b></p>
+<p style="top:265.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The maximum number of incoming outstanding RDMA_READ Requests that the RDMA-Capable Controller </span></p>
+<p style="top:276.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">is able to handle on a particular RDMA-Capable Protocol Stream at the Data Source. Refer to InfiniBand</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:287.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Architecture Specification Volume 1. </span></p>
+<img style="position:absolute;transform:matrix(.4867797,0,-0,.49904765,82,405.80003)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADsAAAAVCAYAAAD4g5b1AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAN0lEQVR4nO3PsQ0AMAzDMP//dPNCNwMJB+1ikrxD1QdgYWFhYWEX
+Vx+AhYWFhYVdXH0AFhb2vwF+aNJmbwq+ZQAAAABJRU5ErkJggg==">
+<p style="top:307.4pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:307.4pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">InfiniBand</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2122;</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> R_Key </span></b></p>
+<p style="top:326.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Remote Memory Region or Window in InfiniBand</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RDMA implementations. </span></p>
+<img style="position:absolute;transform:matrix(.4867797,0,-0,.49904765,82,457.80003)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADsAAAAVCAYAAAD4g5b1AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAN0lEQVR4nO3PsQ0AMAzDMP//dPNCNwMJB+1ikrxD1QdgYWFhYWEX
+Vx+AhYWFhYVdXH0AFhb2vwF+aNJmbwq+ZQAAAABJRU5ErkJggg==">
+<p style="top:346.4pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:346.4pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">InfiniBand</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2122;</span></b><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RDMA </span></b></p>
+<p style="top:365.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">InfiniBand</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Trade Association definition of RDMA. Refer to </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://www.infinibandta.org/</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. </span></p>
+<img style="position:absolute;transform:matrix(.4840678,0,-0,.48380954,81.920009,509.64)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADsAAAAVCAYAAAD4g5b1AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAN0lEQVR4nO3PsQ0AMAzDMP//dPNCNwMJB+1ikrxD1QdgYWFhYWEX
+Vx+AhYWFhYVdXH0AFhb2vwF+aNJmbwq+ZQAAAABJRU5ErkJggg==">
+<p style="top:385.4pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:385.4pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">iWARP RDMA </span></b></p>
+<p style="top:404.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">IETF standard definition of RDMA. Refer to </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://tools.ietf.org/html/rfc5040</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. </span></p>
+<img style="position:absolute;transform:matrix(.4840678,0,-0,.49904765,81.920009,561.80007)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADsAAAAVCAYAAAD4g5b1AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAN0lEQVR4nO3PsQ0AMAzDMP//dPNCNwMJB+1ikrxD1QdgYWFhYWEX
+Vx+AhYWFhYVdXH0AFhb2vwF+aNJmbwq+ZQAAAABJRU5ErkJggg==">
+<p style="top:424.5pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:424.5pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">iWARP STag </span></b></p>
+<p style="top:443.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Term used to describe a local or remote Memory Region or Window in iWARP RDMA implementations. </span></p>
+<img style="position:absolute;transform:matrix(.4840678,0,-0,.49904765,81.920009,613.80007)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADsAAAAVCAYAAAD4g5b1AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAN0lEQVR4nO3PsQ0AMAzDMP//dPNCNwMJB+1ikrxD1QdgYWFhYWEX
+Vx+AhYWFhYVdXH0AFhb2vwF+aNJmbwq+ZQAAAABJRU5ErkJggg==">
+<p style="top:463.5pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:463.5pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA Memory Key (RKEY) </span></b></p>
+<p style="top:482.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Component of the Host Memory Buffer Address that associates a host buffer with an RDMA Memory Region </span></p>
+<p style="top:494.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">or Memory Window. For the RDMA transport, this is either an iWARP STag or InfiniBand</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> R_KEY. </span></p>
+<img style="position:absolute;transform:matrix(.48106668,0,-0,.49904765,77.68001,681.16006)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEsAAAAVCAYAAAAOyhNtAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAUElEQVR4nO3OsQ0AIAAEod9/aV3BjlxiQc+2ne8ZD5TwQAkPlPBA
+CQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQMYF3P0hNEWW
+IDUAAAAASUVORK5CYII=">
+<p style="top:514.0pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RDMA Memory Region </span></b></p>
+<p style="top:533.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">A range of host memory that has been registered with a host-resident RDMA device. </span></p>
+<img style="position:absolute;transform:matrix(.48563383,0,-0,.48380954,78.880008,733)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEcAAAAVCAYAAAAU9vPjAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAT0lEQVR4nO3OIQEAIAAEse9fGhKgdwIxv2073xMPlPFAGQ+U8UAZ
+D5TxQBkPlPFAGQ+U8UAZD5TxQBkPlPFAGQ+U8UAZD5TxQBkPlPFA1gVBGM15P+od
+bgAAAABJRU5ErkJggg==">
+<p style="top:553.0pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RDMA Memory Window </span></b></p>
+<p style="top:572.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">A range of host memory residing within a registered RDMA Memory Region. </span></p>
+<img style="position:absolute;transform:matrix(.48540543,0,-0,.48380954,77.600009,785)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEoAAAAVCAYAAADhCHhTAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAUElEQVR4nO3OsQ0AIAAEod9/aV3BjlxiQc+2ne8JD1TwQAUPVPBA
+BQ9U8EAFD1TwQAUPVPBABQ9U8EAFD1TwQAUPVPBABQ9U8EAFD1TwQMIFqcAMSTZt
+iLkAAAAASUVORK5CYII=">
+<p style="top:592.0pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RDMA NIC (RNIC) </span></b></p>
+<p style="top:611.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA enabled network interface card (i.e., network adapter). </span></p>
+<img style="position:absolute;transform:matrix(.48106668,0,-0,.49904765,77.68001,837.16006)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEsAAAAVCAYAAAAOyhNtAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAUElEQVR4nO3OsQ0AIAAEod9/aV3BjlxiQc+2ne8ZD5TwQAkPlPBA
+CQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQMYF3P0hNEWW
+IDUAAAAASUVORK5CYII=">
+<p style="top:631.0pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RDMA Private Data </span></b></p>
+<p style="top:650.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Data that is opaque to the communication management protocol, passed from the sender to the recipient. </span></p>
+<p style="top:662.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Refer to </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">the term &#x201c;private data&#x201d; in InfiniBand&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Architecture Specification Volume 1. </span></p>
+<img style="position:absolute;transform:matrix(.48533333,0,-0,.48380954,77.84001,904.36007)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEsAAAAVCAYAAAAOyhNtAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAUElEQVR4nO3OsQ0AIAAEod9/aV3BjlxiQc+2ne8ZD5TwQAkPlPBA
+CQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQMYF3P0hNEWW
+IDUAAAAASUVORK5CYII=">
+<p style="top:681.5pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RDMA Queue Pair (QP) </span></b></p>
+<p style="top:701.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA communication endpoint that consists of a Send Queue and Receive Queue. </span></p>
+</div>
+
+</section><section class="page" id="page-7">
+<h2>Page 7</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:303.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">7 </span></p>
+<img style="position:absolute;transform:matrix(.4832,0,-0,.49904765,77.76001,93.80004)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEsAAAAVCAYAAAAOyhNtAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAUElEQVR4nO3OsQ0AIAAEod9/aV3BjlxiQc+2ne8ZD5TwQAkPlPBA
+CQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQMYF3P0hNEWW
+IDUAAAAASUVORK5CYII=">
+<p style="top:73.4pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RDMA Verbs </span></b></p>
+<p style="top:92.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Common functional definition and implementation of the RDMA operational programming model between </span></p>
+<p style="top:104.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">applications and RDMA providers. Applications are the consumers of RDMA operations and RDMA </span></p>
+<p style="top:115.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">providers are the various implementations of RDMA operations, such as InfiniBand</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">, iWARP, RoCE, etc. </span></p>
+<p style="top:127.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Refer to </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://tools.ietf.org/html/draft-hilland-rddp-verbs-00</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. </span></p>
+<img style="position:absolute;transform:matrix(.4832,0,-0,.49904765,77.76001,191.88004)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEsAAAAVCAYAAAAOyhNtAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAUElEQVR4nO3OsQ0AIAAEod9/aV3BjlxiQc+2ne8ZD5TwQAkPlPBA
+CQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQMYF3P0hNEWW
+IDUAAAAASUVORK5CYII=">
+<p style="top:147.0pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Reliable Connected QP </span></b></p>
+<p style="top:166.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Two RDMA Queue Pair endpoints connected with reliable in-order communications of RDMA messages </span></p>
+<p style="top:177.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">and data. </span></p>
+<img style="position:absolute;transform:matrix(.48106668,0,-0,.48380954,77.68001,259.08003)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEsAAAAVCAYAAAAOyhNtAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAUElEQVR4nO3OsQ0AIAAEod9/aV3BjlxiQc+2ne8ZD5TwQAkPlPBA
+CQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQMYF3P0hNEWW
+IDUAAAAASUVORK5CYII=">
+<p style="top:197.5pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Reliable Datagram QP </span></b></p>
+<p style="top:216.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Two or more Queue Pair endpoints using a reliable datagram channel to exchange RDMA messages and </span></p>
+<p style="top:228.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">data. </span></p>
+<img style="position:absolute;transform:matrix(.48106668,0,-0,.49904765,77.68001,326.44)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEsAAAAVCAYAAAAOyhNtAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAUElEQVR4nO3OsQ0AIAAEod9/aV3BjlxiQc+2ne8ZD5TwQAkPlPBA
+CQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQMYF3P0hNEWW
+IDUAAAAASUVORK5CYII=">
+<p style="top:247.9pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RoCE and RoCEv2 RDMA </span></b></p>
+<p style="top:267.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA over Converged Ethernet definition. Refer to</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0070c0"> </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Annex A16 (RoCE) and Annex A17 (RoCE-v2) at </span></p>
+<p style="top:278.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">www.infinibandta.org</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">.</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#548dd4"> </span></p>
+<img style="position:absolute;transform:matrix(.48106668,0,-0,.49904765,77.68001,393.80003)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAEsAAAAVCAYAAAAOyhNtAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAUElEQVR4nO3OsQ0AIAAEod9/aV3BjlxiQc+2ne8ZD5TwQAkPlPBA
+CQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQAkPlPBACQ+U8EAJD5TwQMYF3P0hNEWW
+IDUAAAAASUVORK5CYII=">
+<p style="top:298.4pt;left:99.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> RNR_RETRY_COUNT </span></b></p>
+<p style="top:317.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The total number of times that the </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201c;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Request for Communication (REQ)</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201d;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> or the </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201c;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Reply to Request for </span></p>
+<p style="top:329.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Communication (REP)</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201d;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> sender wishes the receiver to retry Receiver Not Ready (RNR) NAK errors before </span></p>
+<p style="top:340.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">posting a completion error. Refer to</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0070c0"> </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">the term &#x201c;RNR retry count&#x201d; in InfiniBand&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Architecture Specification </span></p>
+<p style="top:352.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Volume 1. </span></p>
+<p style="top:373.0pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">1.5 </span></b></p>
+<p style="top:373.0pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">References </span></b></p>
+<p style="top:393.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Base Specification, Revision 2.3. Available from </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://www.nvmexpress.org</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. </span></p>
+<p style="top:410.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">InfiniBand</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> Architecture Specification Volume 1. Available from </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://www.infinibandta.org/ibta-</span></p>
+<p style="top:422.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">specification</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">.</span><span style="font-family:Calibri,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:439.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RFC 5040, R. Recio, B. Metzler, </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">P. Culley, J. Hilland, D. Garcia, &#x201c;A Remote Direct Memory Access Protocol </span></p>
+<p style="top:451.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Specification&#x201d;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">, October 2007. Available from </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://www.rfc-editor.org/info/rfc5040</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. </span></p>
+<p style="top:468.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RFC 5041, Shah, H., Pinkerton, J., Recio, R., and P. Culley, </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201c;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Direct Data Placement over Reliable </span></p>
+<p style="top:480.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Transports</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201d;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">, October 2007. Available from </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://www.rfc-editor.org/info/rfc5041</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. </span></p>
+<p style="top:497.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RFC5044, Culley, P., Elzur, U., Recio, R., Bailey, S., and J. Carrier, </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201c;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Marker PDU Aligned Framing for TCP </span></p>
+<p style="top:509.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Specification</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201d;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">, October 2007. Available from </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://www.rfc-editor.org/info/rfc5044</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. </span></p>
+<p style="top:526.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RFC6581, Kanevsky, A., Ed., Bestler, C., Ed., Sharp, R., and S. Wise, &quot;Enhanced Remote Direct Memory </span></p>
+<p style="top:538.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Access </span></p>
+<p style="top:538.5pt;left:117.5pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">(RDMA) </span></p>
+<p style="top:538.5pt;left:166.6pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Connection </span></p>
+<p style="top:538.5pt;left:230.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Establishment&quot;, </span></p>
+<p style="top:538.5pt;left:312.6pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">April </span></p>
+<p style="top:538.5pt;left:345.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">2012. </span></p>
+<p style="top:538.5pt;left:383.9pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Available </span></p>
+<p style="top:538.5pt;left:437.6pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">from </span></p>
+<p style="top:538.5pt;left:471.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://www.rfc-</span></p>
+<p style="top:549.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">editor.org/info/rfc6581</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">. </span></p>
+</div>
+
+</section><section class="page" id="page-8">
+<h2>Page 8</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:218.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:540.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:303.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">8 </span></p>
+<p style="top:73.9pt;left:72.0pt;line-height:14.0pt"><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000">2 </span></b><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000">Transport Overview</span></b><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000"> </span></b></p>
+<p style="top:101.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA transport provides reliable in-order delivery of capsules and direct data placement of Admin and </span></p>
+<p style="top:113.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">I/O command data through the use of RDMA reliable Queue Pair (QP) modes (i.e., Reliable Connected and </span></p>
+<p style="top:124.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Reliable Datagram). The use of RDMA unreliable QP modes is not supported. Refer to the RDMA </span></p>
+<p style="top:135.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">specifications and RFCs for a description of RDMA Queue Pair modes. </span></p>
+<p style="top:153.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA transport is RDMA provider agnostic. The diagram in Figure 2 illustrates the layering of the </span></p>
+<p style="top:165.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA transport and common RDMA providers (iWARP, InfiniBand</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">, and RoCE) within the host and NVM </span></p>
+<p style="top:176.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">subsystem. </span></p>
+<p style="top:200.0pt;left:204.6pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 2: RDMA Transport Protocol Layers </span></b></p>
+<p style="top:229.3pt;left:261.9pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#000000">NVMe Host Software</span></p>
+<p style="top:285.7pt;left:216.2pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#ffffff">iWARP</span></p>
+<p style="top:285.7pt;left:285.7pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#ffffff">InfiniBand</span></p>
+<p style="top:285.7pt;left:369.7pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#ffffff">RoCE</span></p>
+<p style="top:254.1pt;left:270.9pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#ffffff">RDMA Transport</span></p>
+<p style="top:378.0pt;left:216.2pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#ffffff">iWARP</span></p>
+<p style="top:378.0pt;left:369.7pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#ffffff">RoCE</span></p>
+<p style="top:408.4pt;left:270.9pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#ffffff">RDMA Transport</span></p>
+<p style="top:434.3pt;left:271.1pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#000000">NVM Subsystem</span></p>
+<p style="top:378.0pt;left:285.7pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#ffffff">InfiniBand</span></p>
+<img style="position:absolute;transform:matrix(.98307648,0,-0,.99881878,313.12593,422.34983)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAMIAAAA0CAYAAADYKuc1AAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAEjElEQVR4nO2dW5KbMBBF2UmWkI+pOMbKXvKZqoyNJ/v/cKY1tI1l
+SbTEQy24rjpTZQZQY+7VCyE1TdPcQGW8nW/N8XJr2uuDE/ERYLAfHffz/ZM/09Kn
+cwxjCKbtpM8x/Phb/nd8pngAdUI30gpqhO+/p6dF52Gx/fo3H2weEiaJ25e2NV13
+a8znfuY6b/oEn7ftSptDgai0QjeGRMKCMROE6Msh6dzfAkahHPvU5/Rziy9mjGP3
+uO4lhC8xxrGIKRQITguUe9NNYMGuKUDOESmGtQ2gEc581jOEAgFKkFRDmNQfrz2v
+K3yQYIiPr/uzGyPYxlf3XIWY+iMapypCaRwujzRt8Q8DVMHxsrQGS4ie6r/nvqEE
+IQIBXH2c2uNV3AiHC4QP5sX0pT2VFofJJcaC4ufGZ4neB7A/yBQmu02xgAGoS7Dt
+0AAF5eB2ofw5zswmQAMUaML2Ol1XNgI1gEtfOAA+yBDx0gEmADvhFC0ZZmoT7P1J
+KKiD8POIOdoFXfkLBEBCuFSYqYFc+gIBkLCoEdA+ALUQHoeW0A7g8UDtdTCOB0+L
+QSWYnMayHQ58xpBgsB1O0SfOzgbK9ZUKP/SR7BfaJ5aOb3tujJJjNVFbvGJI2/5x
+SQMDKK/ixIQ7tp9vnxQj8PcUgdQspppjF0FDgF6MUEmvzxQjuNtDwk7dnhNvDdQc
+u5inoReVmCB2c2oxgu8coarTcN9QaeaLJXZcSnqh4zfHfaSq0vaARFih7ZqN4Ish
+FF9KvJI0ctLbPNTraY1Q0bsCoY9vv9DxUmFJBTQWr/Q4qUnG0h4Te87/Nk/tVSOJ
+4CU3fkz8SxphaIAU0UozARhhhHuJQH+U9xaNCUmyLXbjJUZwPznxpnyXCnOuc8II
+w/FCyt8oC4k+RzSpRsgRCYygHGofPyYCcJ4mt53aEiJXDKmCGX6XppkTlytEiTAl
+58wx9O6MYF/lPHseqLnwpFeKTBG7OT5RDT9j5yphhGGsvmuQXF8ozdj/ff8bM9Sm
+8D9dHhls155VmQHE2ax458IEp5EMGOANBqgRGCEAaTk+MVjgRRvlDWfgB0YYcEqa
+WdvZQAfBBKBG+B2ZvGnl3TYB3j8GFcDvyfDkztMXZIERgFJ4cq5j95jyP7SwynSc
+DbxQRekfAeyb+BxEKxiBOFxgBlAWFUYg7BoGaDSDApAJlqsCJRqBodY3t8ZL/0Bg
++5DW1jeBwAgMT/VuMKsFWADT9/6sb4BEI3irT+9fQzDceY5Ci06X/rGBPl4Hv1Vo
+hBTsyNYFFs0G9cHLPYUWOd+0EWAIfXBJvWSJzeuctX3OP/3B10aMMDTECesbF8O3
+iow7raeoyuss4ctPepd9+LUhI7g3wK65hob44vAyraXvuT6KB/AKddlyI3yuxcdT
+4ZzQxrCBIen2WrracumdGyGELbYvzwbJrd8aT5FOgo914fHI3Jqqc6Yfjam3bq6F
+4gHUiX1zT2lVjuPS1SujneIB1A+VFMd+0oMSVah7yaa6V0Y7xQPYJjRwkatxZlCV
+yzGKcaqBdF6qwqW/fALCFA8AgOL8B7UJpEyg8P/mAAAAAElFTkSuQmCC">
+<p style="top:330.7pt;left:278.1pt;line-height:11.9pt"><span style="font-family:Arial Narrow,sans-serif;font-size:11.9pt;color:#ffffff">RDMA Fabric</span></p>
+<p style="top:448.7pt;left:435.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#548dd4"> </span></p>
+<p style="top:470.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA transport uses a common set of RDMA operations to facilitate the exchange of command </span></p>
+<p style="top:481.6pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">capsules, response capsules, and data. These operations are RDMA_SEND, RDMA_SEND_INVALIDATE, </span></p>
+<p style="top:493.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA_READ, and RDMA_WRITE. The RDMA transport uses RDMA buffer registration and invalidation </span></p>
+<p style="top:504.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">operations to facilitate the use of host or NVM subsystem resident buffers for the exchange of data and </span></p>
+<p style="top:516.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">metadata for Admin and I/O commands. </span></p>
+<p style="top:533.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">In some host and NVM subsystem implementations, the interface between the RDMA transport and the </span></p>
+<p style="top:545.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA providers is defined by an implementation of RDMA Verbs. When applicable, the host and NVM </span></p>
+<p style="top:556.6pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">subsystem RDMA transport implementations should use the common RDMA Verbs software interfaces for </span></p>
+<p style="top:568.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">the RDMA transport layer to be RDMA provider agnostic. </span></p>
+<p style="top:585.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The iWARP RDMA transport over TCP/IP consists of the RDMAP, DDP and MPA protocols defined by the </span></p>
+<p style="top:597.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">IETF (refer to IETF RFC 5040, RFC 5041, RFC 5044 and RFC 6581). </span></p>
+<p style="top:617.6pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">2.1 </span></b></p>
+<p style="top:617.6pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA Command List </span></b></p>
+<img style="position:absolute;transform:matrix(.48421056,0,-0,.48380954,81.8,846.44009)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADkAAAAVCAYAAAD8dkbIAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAOElEQVR4nO3PsQ0AIADDsP7/NDyBVKl4yB4nyfmg+gAkJCTkZPUB
+SEhIyMnqA5CQkJCT1QcgX3QBpciokBqQLpQAAAAASUVORK5CYII=">
+<p style="top:638.1pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:638.1pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA_LOCAL_INVALIDATE </span></b></p>
+<p style="top:657.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA operation used to invalidate the local system&#x2019;s memory key.</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<img style="position:absolute;transform:matrix(.48400004,0,-0,.48380954,80.520008,898.44009)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADwAAAAVCAYAAAAaX42MAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAANklEQVR4nO3PsREAMBDCMPZfOpnijwIV7q0keWPVB4CBgYGBgYF3
+qg8AAwMDAwMD71QfAL7sA7b451GkJYQwAAAAAElFTkSuQmCC">
+<p style="top:677.1pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:677.1pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA_READ </span></b></p>
+<p style="top:696.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA operation used to read from the remote system&#x2019;s memory buffer to the local system&#x2019;s memory buffer.</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+</div>
+
+</section><section class="page" id="page-9">
+<h2>Page 9</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:303.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">9 </span></p>
+<img style="position:absolute;transform:matrix(.48666666,0,-0,.49904765,80.6,93.80004)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADwAAAAVCAYAAAAaX42MAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAANklEQVR4nO3PsREAMBDCMPZfOpnijwIV7q0keWPVB4CBgYGBgYF3
+qg8AAwMDAwMD71QfAL7sA7b451GkJYQwAAAAAElFTkSuQmCC">
+<p style="top:73.4pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:73.4pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA_SEND </span></b></p>
+<p style="top:92.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA operation used to send a message from the local peer&#x2019;s QP Send Queue to the remote peer&#x2019;s QP </span></p>
+<p style="top:104.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Receive Queue or Shared Receive Queue. </span></p>
+<img style="position:absolute;transform:matrix(.4839344,0,-0,.48380954,80.76,161)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAD0AAAAVCAYAAAD1neayAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAMklEQVR4nO3PIQEAAAzDsPk3/csYWEB5kyQ3WH0AGhoaGhoaGhq6
+PQANDQ0NDQ0NvY1+zQ38PD38mKMAAAAASUVORK5CYII=">
+<p style="top:123.9pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:123.9pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA_SEND_INVALIDATE </span></b></p>
+<p style="top:143.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA operation used to perform the RDMA_SEND operation and invalidate the memory key on the remote </span></p>
+<p style="top:154.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">system. </span></p>
+<img style="position:absolute;transform:matrix(.4813115,0,-0,.49904765,80.68001,228.52)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAD0AAAAVCAYAAAD1neayAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAMklEQVR4nO3PIQEAAAzDsPk3/csYWEB5kyQ3WH0AGhoaGhoaGhq6
+PQANDQ0NDQ0NvY1+zQ38PD38mKMAAAAASUVORK5CYII=">
+<p style="top:174.5pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:174.5pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA_WRITE </span></b></p>
+<p style="top:193.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA operation used to write memory buffer(s) from the local system&#x2019;s memory to the remote system&#x2019;s </span></p>
+<p style="top:205.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">memory buffer(s). </span></p>
+</div>
+
+</section><section class="page" id="page-10">
+<h2>Page 10</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:218.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:540.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:300.4pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">10 </span></p>
+<p style="top:73.9pt;left:72.0pt;line-height:14.0pt"><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000">3 </span></b><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000">Transport Binding</span></b><b><span style="font-family:Arial,sans-serif;font-size:14.0pt;color:#000000"> </span></b></p>
+<p style="top:101.5pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.1 </span></b></p>
+<p style="top:101.5pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Setup &amp; Initialization </span></b></p>
+<p style="top:122.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The following section describes the requirements for both RDMA QP creation and the Discovery Log Page </span></p>
+<p style="top:133.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Entry definitions that are specific to the RDMA transport. </span></p>
+<img style="position:absolute;transform:matrix(.48140354,0,-0,.49904765,81.880008,200.04003)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADkAAAAVCAYAAAD8dkbIAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAOElEQVR4nO3PsQ0AIADDsP7/NDyBVKl4yB4nyfmg+gAkJCTkZPUB
+SEhIyMnqA5CQkJCT1QcgX3QBpciokBqQLpQAAAAASUVORK5CYII=">
+<p style="top:153.1pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:153.1pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Transport Specific Address Subtype and Transport Service Identifier </span></b></p>
+<p style="top:172.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The Discovery Log Page Entry includes a Transport Specific Address Subtype (TSAS) field that is defined </span></p>
+<p style="top:183.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">in Figure 3 for the RDMA Transport. </span></p>
+<p style="top:207.5pt;left:123.4pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 3: Transport Specific Address Subtype Definition for RDMA Transport </span></b></p>
+<p style="top:227.3pt;left:86.4pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bytes </span></b></p>
+<p style="top:227.3pt;left:130.7pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:274.0pt;left:93.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">00 </span></p>
+<p style="top:238.3pt;left:130.7pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA QP Service Type: (RDMA_QPTYPE): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Specifies the type of RDMA Queue Pair. Valid values </span></p>
+<p style="top:248.8pt;left:130.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">are shown in the following table: </span></p>
+<p style="top:265.6pt;left:275.9pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Value </span></b></p>
+<p style="top:265.6pt;left:317.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Definition </span></b></p>
+<p style="top:276.4pt;left:283.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">00 </span></p>
+<p style="top:276.4pt;left:317.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:287.3pt;left:283.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">01 </span></p>
+<p style="top:287.3pt;left:317.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reliable Connected </span></p>
+<p style="top:298.1pt;left:283.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">02 </span></p>
+<p style="top:298.1pt;left:317.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reliable Datagram </span></p>
+<p style="top:309.0pt;left:269.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">03 to 255 </span></p>
+<p style="top:309.0pt;left:317.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:372.4pt;left:93.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">01 </span></p>
+<p style="top:320.6pt;left:130.7pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Provider Type: (RDMA_PRTYPE):</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> Specifies the type of RDMA provider. Valid values are </span></p>
+<p style="top:331.0pt;left:130.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">shown in the following table: </span></p>
+<p style="top:347.8pt;left:272.9pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Value </span></b></p>
+<p style="top:347.8pt;left:314.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Definition </span></b></p>
+<p style="top:358.6pt;left:280.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">00 </span></p>
+<p style="top:358.6pt;left:314.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:369.5pt;left:280.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">01 </span></p>
+<p style="top:369.5pt;left:314.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">No provider specified </span></p>
+<p style="top:380.3pt;left:280.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">02 </span></p>
+<p style="top:380.3pt;left:314.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">InfiniBand  </span></p>
+<p style="top:391.2pt;left:280.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">03 </span></p>
+<p style="top:391.2pt;left:314.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RoCE (v1) </span></p>
+<p style="top:402.0pt;left:280.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">04 </span></p>
+<p style="top:402.0pt;left:314.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RoCEv2 </span></p>
+<p style="top:412.9pt;left:280.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">05 </span></p>
+<p style="top:412.9pt;left:314.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">iWARP </span></p>
+<p style="top:423.8pt;left:266.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">06 to 255 </span></p>
+<p style="top:423.8pt;left:314.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:475.9pt;left:93.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">02 </span></p>
+<p style="top:435.4pt;left:130.7pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Connection Management Service: (RDMA_CMS):</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> Specifies the type of RDMA IP Connection </span></p>
+<p style="top:445.8pt;left:130.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Management Service. Valid values are shown in the following table: </span></p>
+<p style="top:462.5pt;left:145.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Value </span></b></p>
+<p style="top:462.5pt;left:190.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Definition </span></b></p>
+<p style="top:473.5pt;left:152.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">00 </span></p>
+<p style="top:473.5pt;left:190.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:494.6pt;left:152.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">01 </span></p>
+<p style="top:484.3pt;left:190.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA_IP_CM. Sockets based endpoint addressing. For details on the RDMA IP CM </span></p>
+<p style="top:494.6pt;left:190.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Service, refer to the InfiniBand Trade Association specification Annex A11 or the </span></p>
+<p style="top:504.9pt;left:190.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">iWARP specification. </span></p>
+<p style="top:515.8pt;left:139.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">02 to 255 </span></p>
+<p style="top:515.8pt;left:190.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:527.5pt;left:87.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">07:03 </span></p>
+<p style="top:527.5pt;left:130.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:543.7pt;left:87.4pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">09:08 </span></p>
+<p style="top:538.5pt;left:130.7pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Partition Key (RDMA_PKEY): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Specifies the Partition Key when AF_IB (InfiniBand) address </span></p>
+<p style="top:548.8pt;left:130.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">family type is used. Otherwise this field is reserved.  </span></p>
+<p style="top:560.0pt;left:84.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">255:10 </span></p>
+<p style="top:560.0pt;left:130.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:583.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The contents of the Transport Service Identifier (TRSVCID) field in a Discovery Log Page Entry for the </span></p>
+<p style="top:594.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA transport depends on the RDMA Connection Management Service (RDMA_CMS) that is used to </span></p>
+<p style="top:606.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">establish NVMe/RDMA host-controller communication. The RDMA Internet Protocol Connection </span></p>
+<p style="top:617.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Management (RDMA IP CM) Service shall be used with the RDMA transport. </span></p>
+<p style="top:635.2pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The following requirements apply to NVMe/RDMA use of the RDMA IP CM Service: </span></p>
+<p style="top:653.3pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:653.3pt;left:108.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The TRSVCID field in a Discovery Log Page Entry for NVMe/RDMA shall contain a TCP port </span></p>
+<p style="top:665.0pt;left:108.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">number represented in decimal as an ASCII string; </span></p>
+<p style="top:677.2pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:677.2pt;left:108.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">If the TRSVCID field in a Discovery Log Page Entry for NVMe/RDMA does not contain a TCP port </span></p>
+<p style="top:688.6pt;left:108.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">number represented in decimal as an ASCII string, then the host shall not use the information in </span></p>
+<p style="top:700.1pt;left:108.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">that Discovery Log Page Entry to connect to a controller; and </span></p>
+</div>
+
+</section><section class="page" id="page-11">
+<h2>Page 11</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:300.4pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">11 </span></p>
+<p style="top:74.1pt;left:90.0pt;line-height:10.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:10.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:74.1pt;left:108.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Hosts and NVM subsystems that support NVMe/RDMA are required to have IP addresses. </span></p>
+<p style="top:91.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">These three requirements apply to all RDMA Provider Types. </span></p>
+<p style="top:109.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA IP CM Service uses the TCP port number indicated by the TRSVCID field as part of establishing </span></p>
+<p style="top:120.6pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVMe/RDMA host-controller communication. That TCP port number is not used as a component of RDMA </span></p>
+<p style="top:132.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">protocol endpoint addresses for host-controller communication. RDMA protocol endpoint address </span></p>
+<p style="top:143.6pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">establishment and contents are outside the scope of this specification. </span></p>
+<p style="top:161.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">UDP </span></p>
+<p style="top:161.0pt;left:106.9pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">port </span></p>
+<p style="top:161.0pt;left:138.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">4420 </span></p>
+<p style="top:161.0pt;left:174.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">and </span></p>
+<p style="top:161.0pt;left:204.9pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">TCP </span></p>
+<p style="top:161.0pt;left:238.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">port </span></p>
+<p style="top:161.0pt;left:269.9pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">4420 </span></p>
+<p style="top:161.0pt;left:306.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">have </span></p>
+<p style="top:161.0pt;left:341.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">been </span></p>
+<p style="top:161.0pt;left:377.8pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">assigned </span></p>
+<p style="top:161.0pt;left:431.9pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">by </span></p>
+<p style="top:161.0pt;left:456.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">IANA </span></p>
+<p style="top:161.0pt;left:493.5pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">(refer </span></p>
+<p style="top:161.0pt;left:531.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">to </span></p>
+<p style="top:172.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#0000ff">https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">) </span></p>
+<p style="top:172.5pt;left:528.3pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">for </span></p>
+<p style="top:184.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">use by NVMe over Fabrics. NVMe/RoCEv2 controllers use UDP port 4420 by default. NVMe/iWARP </span></p>
+<p style="top:195.6pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">controllers use TCP port 4420 by default. </span></p>
+<img style="position:absolute;transform:matrix(.48133336,0,-0,.49904765,80.600009,282.76)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADwAAAAVCAYAAAAaX42MAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAANklEQVR4nO3PsREAMBDCMPZfOpnijwIV7q0keWPVB4CBgYGBgYF3
+qg8AAwMDAwMD71QfAL7sA7b451GkJYQwAAAAAElFTkSuQmCC">
+<p style="top:215.1pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:215.1pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Discovery Log Page Entry Fields </span></b></p>
+<p style="top:234.6pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA Transport&#x2019;s use of the Discovery Log Page Entry fields </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">described in the NVM Express Base </span></p>
+<p style="top:246.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Specification is dependent on the value of the RDMA_CMS field. Figure 4 shows the use of these fields. </span></p>
+<p style="top:257.6pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Refer to the Numerical Descriptions section in the NVM Express Base Specification for ASCII string format </span></p>
+<p style="top:269.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">requirements. </span></p>
+<p style="top:292.6pt;left:111.5pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 4: RDMA Transport Discovery Log Page Entry Usage by RDMA_CMS Value </span></b></p>
+<p style="top:312.4pt;left:76.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA_CMS </span></b></p>
+<p style="top:322.7pt;left:90.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Value </span></b></p>
+<p style="top:312.4pt;left:148.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Discovery Log </span></b></p>
+<p style="top:322.7pt;left:143.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Page Entry Field </span></b></p>
+<p style="top:317.6pt;left:226.7pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Discovery Log Page Entry Field Values </span></b></p>
+<p style="top:411.4pt;left:72.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA_IP_CM </span></p>
+<p style="top:333.9pt;left:161.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">TRTYPE </span></b></p>
+<p style="top:333.9pt;left:226.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Transport </span></p>
+<p style="top:350.1pt;left:159.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">ADRFAM </span></b></p>
+<p style="top:344.9pt;left:226.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">AF_INET (IPV4), AF_INET6 (IPV6), AF_IB (refer to the Discovery Log Page </span></p>
+<p style="top:355.2pt;left:226.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Entry in the NVM Express Base Specification) </span></p>
+<p style="top:381.9pt;left:160.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">TRADDR </span></b></p>
+<p style="top:366.4pt;left:226.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The value of this field is dependent on the value of the ADRFAM field. IPv4 and </span></p>
+<p style="top:376.7pt;left:226.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">IPv6 address format is described in the Discovery Log Page Entry in the NVM </span></p>
+<p style="top:387.0pt;left:226.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Express Base Specificaton. AF_IB address format is an InfiniBand</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> GUID in </span></p>
+<p style="top:397.4pt;left:226.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">ASCII string format. </span></p>
+<p style="top:448.8pt;left:159.4pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">TRSVCID </span></b></p>
+<p style="top:408.5pt;left:226.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The value of this field is dependent on the value of the TRADDR field as shown. </span></p>
+<p style="top:425.3pt;left:235.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">TRADDR </span></b></p>
+<p style="top:435.8pt;left:242.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Value </span></b></p>
+<p style="top:430.5pt;left:286.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">TRSVCID Value (ASCII string) </span></b></p>
+<p style="top:446.6pt;left:239.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">IPv4 or </span></p>
+<p style="top:456.9pt;left:245.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">IPv6 </span></p>
+<p style="top:446.6pt;left:286.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">TCP or UDP port number: decimal number represented as an </span></p>
+<p style="top:456.9pt;left:286.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">ASCII string with no leading zeroes. </span></p>
+<p style="top:478.1pt;left:241.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">AF_IB </span></p>
+<p style="top:467.8pt;left:286.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">InfiniBand</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">&#x2122;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> Service ID represented as 16 case insensitive </span></p>
+<p style="top:478.1pt;left:286.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">ASCII hexadecimal digits (&#x2018;0&#x2019;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">-</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">&#x2018;9&#x2019;, &#x2018;a&#x2019;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">-</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">&#x2018;f&#x2019;, &#x2018;A</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">-F</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">&#x2019;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">) in groups of 4 </span></p>
+<p style="top:488.5pt;left:286.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">separated by hyphens (&#x2018;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">-</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">&#x2018;), </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">(e.g., dead-beef-0123-3210). </span></p>
+<img style="position:absolute;transform:matrix(.48400004,0,-0,.49904765,80.68001,673.6401)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADwAAAAVCAYAAAAaX42MAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAANklEQVR4nO3PsREAMBDCMPZfOpnijwIV7q0keWPVB4CBgYGBgYF3
+qg8AAwMDAwMD71QfAL7sA7b451GkJYQwAAAAAElFTkSuQmCC">
+<p style="top:508.3pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:508.3pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Disabling Submission Queue Flow Control </span></b></p>
+<p style="top:527.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Hosts and controllers that use the RDMA Transport may disable Submission Queue flow control as part of </span></p>
+<p style="top:539.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">creating a Submission Queue and Completion Queue pair, refer to the Message-Based Transport Queue </span></p>
+<p style="top:550.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Model section and the Connect Command and Response section in the NVM Express Base Specification. </span></p>
+<img style="position:absolute;transform:matrix(.4813115,0,-0,.49904765,80.84001,756.2001)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAD0AAAAVCAYAAAD1neayAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAMklEQVR4nO3PIQEAAAzDsPk3/csYWEB5kyQ3WH0AGhoaGhoaGhq6
+PQANDQ0NDQ0NvY1+zQ38PD38mKMAAAAASUVORK5CYII=">
+<p style="top:570.3pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:570.3pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Fabric Dependent Settings </span></b></p>
+<p style="top:589.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">As part of the RDMA QP creation, the host and remote peer exchange the RDMA_READ resources. This </span></p>
+<p style="top:601.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">exchange is typically facilitated by the RDMA provider. </span></p>
+<p style="top:618.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The host RDMA Transport sets the Inbound RDMA Read Queue Depth (IRD) value and passes that value </span></p>
+<p style="top:630.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">to the remote peer using these facilities. The remote-</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">peer uses the host&#x2019;s IRD value to limit the number of </span></p>
+<p style="top:641.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA_READ operations that the remote-peer issues to the host. Exceeding this limit may result in an </span></p>
+<p style="top:653.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA QP error. The remote peer returns an IRD value of 0h to indicate that any host initiated </span></p>
+<p style="top:664.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA_READ operations will result in an RDMA QP error. </span></p>
+<p style="top:682.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The host RDMA Transport sets the value of RNR_RETRY_COUNT based on the RDMA provider capability. </span></p>
+<p style="top:693.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">If the RDMA provider supports RNR_RETRY_COUNT, then the host should set RNR_RETRY_COUNT to </span></p>
+<p style="top:705.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">infinite (i.e., a value of 7). If the RDMA provider does not support RNR_RETRY_COUNT, then the host </span></p>
+</div>
+
+</section><section class="page" id="page-12">
+<h2>Page 12</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:218.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:540.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:300.4pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">12 </span></p>
+<p style="top:73.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">should set RNR_RETRY_COUNT to 0h. The remote peer shall match the host RNR_RETRY_COUNT </span></p>
+<p style="top:84.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">setting or fail the QP creation. </span></p>
+<p style="top:102.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 5 shows the use of RDMA Private Data for the exchange of NVMe parameters. </span></p>
+<p style="top:125.9pt;left:182.4pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 5: RDMA_CM_REQUEST Private Data Format </span></b></p>
+<p style="top:145.7pt;left:89.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bytes </span></b></p>
+<p style="top:145.7pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:167.2pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">01:00 </span></p>
+<p style="top:156.7pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Record Format (RECFMT): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Specifies the format of the RDMA Private Data. If a new format is </span></p>
+<p style="top:167.2pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">defined, this value is incremented by one. The format of the record specified in this definition shall be </span></p>
+<p style="top:177.5pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">0h. </span></p>
+<p style="top:193.8pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">03:02 </span></p>
+<p style="top:188.5pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Queue ID (QID): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Refer to the Queue ID definition in the Connect Command and Response section </span></p>
+<p style="top:199.0pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">in the NVM Express Base Specification.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:215.2pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">05:04 </span></p>
+<p style="top:210.0pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA QP Host Receive Queue Size (HRQSIZE): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field indicates the number of RDMA QP </span></p>
+<p style="top:220.3pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">receive queue entries allocated by the host&#x2019;s RDMA Transport for capsule reception.</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:247.0pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">07:06 </span></p>
+<p style="top:231.5pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA QP Host Send Queue Size (HSQSIZE): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field indicates the number of RDMA QP send </span></p>
+<p style="top:241.8pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">queue entries allocated by the host&#x2019;s RDMA transport for capsule transmission. The value shall be </span></p>
+<p style="top:252.2pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">set to the Submission Queue Size (SQSIZE). Refer to the SQSIZE definition in the Connect </span></p>
+<p style="top:262.6pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Command and Response section in the NVM Express Base Specification</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">. This is a 0&#x2019;s based value.</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:289.1pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">09:08 </span></p>
+<p style="top:273.6pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Controller ID (CNTLID):</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> This field is used to indicate the Controller ID if the RDMA QP is for an I/O </span></p>
+<p style="top:284.0pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Queue. If the QID field is cleared to 0h (i.e., the RDMA QP is for an Admin Queue), this field shall be </span></p>
+<p style="top:294.4pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">cleared to 0h. If the QID field is non-zero, this field should be set to the value of the Controller ID </span></p>
+<p style="top:304.7pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">associated with the creation of this queue.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:318.6pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">31:10 </span></p>
+<p style="top:318.6pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:337.4pt;left:72.0pt;line-height:1.0pt"><span style="font-family:Arial,sans-serif;font-size:1.0pt;color:#000000"> </span></p>
+<p style="top:351.8pt;left:185.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 6: RDMA_CM_ACCEPT Private Data Format </span></b></p>
+<p style="top:371.7pt;left:89.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bytes </span></b></p>
+<p style="top:371.7pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:393.2pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">01:00 </span></p>
+<p style="top:382.7pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Record Format (RECFMT): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Specifies the format of the RDMA Private Data. If a new format is </span></p>
+<p style="top:393.2pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">defined, this value is incremented by one. The format of the record specified in this definition shall be </span></p>
+<p style="top:403.5pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">0h. </span></p>
+<p style="top:461.9pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">03:02 </span></p>
+<p style="top:414.5pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA QP Controller Receive Queue Size (CRQSIZE): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">This field indicates the number of RDMA </span></p>
+<p style="top:425.0pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">QP receive queue entries allocated by the controller&#x2019;s RDMA Transport for capsule reception</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">as a 1&#x2019;s </span></p>
+<p style="top:435.3pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">based value. </span></p>
+<p style="top:451.6pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Transports that use RNR_RETRY_COUNT flow control may set this field to be less than or </span></p>
+<p style="top:461.9pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">equal to the value </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">represented by the 0&#x2019;s based value in the </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">HSQSIZE field specified in Figure 5 (e.g., </span></p>
+<p style="top:472.4pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">if HSQSIZE is set to 3, then this field is set to a value less than or equal to 4). </span></p>
+<p style="top:488.7pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Transports that do not use RNR_RETRY_COUNT shall set this value to be equal to the value </span></p>
+<p style="top:499.0pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">represented by the 0&#x2019;s based value in the </span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">HSQSIZE field specified in Figure 5 (e.g., if HSQSIZE is </span></p>
+<p style="top:509.3pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">set to 4, then this field is set to 5). </span></p>
+<p style="top:520.5pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">31:04 </span></p>
+<p style="top:520.5pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:536.5pt;left:72.0pt;line-height:1.0pt"><span style="font-family:Arial,sans-serif;font-size:1.0pt;color:#000000"> </span></p>
+<p style="top:550.9pt;left:186.9pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 7: RDMA_CM_REJECT Private Data Format </span></b></p>
+<p style="top:570.7pt;left:89.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Bytes </span></b></p>
+<p style="top:570.7pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Description </span></b></p>
+<p style="top:592.2pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">01:00 </span></p>
+<p style="top:581.9pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Record Format (RECFMT): </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Specifies the format of the RDMA Private Data. If a new format is </span></p>
+<p style="top:592.2pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">defined, this value is incremented by one. The format of the record specified in this definition shall be </span></p>
+<p style="top:602.5pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">0h.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:618.8pt;left:90.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">03:02 </span></p>
+<p style="top:613.7pt;left:136.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Status (STS):</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> Specifies status for the associated RDMA_CM_REQUEST that is paired with this reject </span></p>
+<p style="top:624.0pt;left:136.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">response. The valid status values are specified in Figure 11.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:644.3pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.2 </span></b></p>
+<p style="top:644.3pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Queue Model Instantiation </span></b></p>
+<p style="top:664.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">A single I/O Submission Queue and I/O Completion Queue pair shall be mapped to a single RDMA Queue </span></p>
+<p style="top:676.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Pair. Multiplexing multiple I/O Submission Queues and I/O Completion Queues onto a single RDMA </span></p>
+<p style="top:687.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Connected Queue Pair is not supported. Spanning a single I/O Submission Queue and I/O Completion </span></p>
+<p style="top:699.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Queue pair across multiple RDMA Queue Pairs is not supported. </span></p>
+</div>
+
+</section><section class="page" id="page-13">
+<h2>Page 13</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:300.4pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">13 </span></p>
+<p style="top:73.4pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.3 </span></b></p>
+<p style="top:73.4pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Data Transfer Model </span></b></p>
+<p style="top:93.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA transport is a message-based transport that uses capsules for data transfer as defined in the </span></p>
+<p style="top:105.5pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Capsules and Data Transfer section in the NVM Express</span><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Base Specification. </span></p>
+<p style="top:122.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Capsule exchanges are performed using the RDMA_SEND or RDMA_SEND_INVALIDATE operations. </span></p>
+<p style="top:134.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA Transport at the host uses RDMA_SEND to transmit command capsules. The RDMA </span></p>
+<p style="top:145.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Transport at the controller uses RDMA_SEND or RDMA_SEND_INVALIDATE to transmit response </span></p>
+<p style="top:157.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">capsules and optionally invalidate a host memory key. An RDMA_SEND operation contains at most one </span></p>
+<p style="top:168.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">command or response capsule. </span></p>
+<p style="top:186.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">All RDMA_READ and RDMA_WRITE operations are initiated by the controller. Data transfers from a </span></p>
+<p style="top:197.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">controller to a host are performed using the RDMA_WRITE operation. Data transfers from a host buffer to </span></p>
+<p style="top:209.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">a controller buffer are performed using the RDMA_READ operation. Data for an I/O command may also be </span></p>
+<p style="top:220.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">exchanged from the host to the controller using a single RDMA_SEND operation that contains the </span></p>
+<p style="top:232.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">command capsule and in-capsule data within the RDMA_SEND </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">operation&#x2019;s</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> message payload. </span></p>
+<p style="top:250.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Host Memory Buffer A</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">ddresses are communicated in the command&#x2019;s SGL entries. Host </span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Memory Buffer </span></p>
+<p style="top:261.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Addresses are represented as the combination of a memory key, offset, and length. The host is responsible </span></p>
+<p style="top:272.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">for allocating the memory buffers, registering the keys, and constructing the SGL entries with the associated </span></p>
+<p style="top:284.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Host Memory Buffer Address.</span><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:301.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">To ensure proper command data to command completion ordering, all RDMA_WRITE data transfer </span></p>
+<p style="top:313.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">operations for a command shall be submitted onto the same RDMA QP prior to submitting the associated </span></p>
+<p style="top:325.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">response capsule onto the same RDMA QP. </span></p>
+<p style="top:342.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The detailed flow of the command sequences using RDMA operations is shown in Figure 8. </span></p>
+<p style="top:365.9pt;left:174.6pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 8: Command Sequence Using RDMA Operations </span></b></p>
+<p style="top:385.7pt;left:82.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Data Transfer </span></b></p>
+<p style="top:396.0pt;left:92.4pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Direction </span></b></p>
+<p style="top:390.9pt;left:157.2pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Command Sequence Using RDMA Operations </span></b></p>
+<p style="top:423.9pt;left:91.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">No data to </span></p>
+<p style="top:434.2pt;left:96.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">transfer </span></p>
+<p style="top:407.8pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:407.8pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The host transmits the command capsule to the controller using an RDMA_SEND </span></p>
+<p style="top:418.1pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">operation. </span></p>
+<p style="top:429.1pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:429.1pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Command action completed by the controller. </span></p>
+<p style="top:440.0pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:440.0pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The controller transmits the response capsule to the host using an RDMA_SEND operation. </span></p>
+<p style="top:451.0pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:451.0pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The same RDMA QP shall be used for both RDMA_SEND operations. </span></p>
+<p style="top:504.7pt;left:77.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Controller to host </span></p>
+<p style="top:462.7pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:462.7pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The host transmits the command capsule to the controller using an RDMA_SEND </span></p>
+<p style="top:473.0pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">operation. The capsule contains or points to SGL(s) required for the data transfer. </span></p>
+<p style="top:484.0pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:484.0pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The controller uses RDMA_WRITE operation(s) to transfer data from the controller to the </span></p>
+<p style="top:494.3pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">host. Each RDMA_WRITE operation is associated with one keyed remote host memory </span></p>
+<p style="top:504.7pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">buffer (SGL) and one or more local controller memory buffer(s). </span></p>
+<p style="top:515.7pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:515.7pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The controller transmits the response capsule to the host using an RDMA_SEND or </span></p>
+<p style="top:526.0pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">(optionally) RDMA_SEND_INVALIDATE operation. </span></p>
+<p style="top:537.0pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:537.0pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The same RDMA QP shall be used for the RDMA_WRITE operation(s) and the </span></p>
+<p style="top:547.3pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA_SEND operation. </span></p>
+<p style="top:611.4pt;left:77.9pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Host to controller </span></p>
+<p style="top:559.0pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:559.0pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The host transmits the command capsule to the controller using an RDMA_SEND </span></p>
+<p style="top:569.3pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">operation. The capsule contains or points to SGL(s) required for the data transfer. The </span></p>
+<p style="top:579.7pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">capsule may contain in-capsule data, which is pointed to by an offset address in an SGL </span></p>
+<p style="top:590.1pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">within the capsule. </span></p>
+<p style="top:601.1pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:601.1pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">For host-resident command data, the controller uses RDMA_READ operation(s) to transfer </span></p>
+<p style="top:611.4pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">the data from the host to the controller. Each RDMA_READ is associated with one keyed </span></p>
+<p style="top:621.7pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">remote memory buffer (SGL) and one or more local memory buffer(s).</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:632.7pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:632.7pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The controller transmits the response capsule to the host using an RDMA_SEND or </span></p>
+<p style="top:643.1pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">(optionally) RDMA_SEND_INVALIDATE operation.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:654.0pt;left:157.2pt;line-height:9.0pt"><span style="font-family:SymbolMT,sans-serif;font-size:9.0pt;color:#000000">&#x2022;</span><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></p>
+<p style="top:654.0pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The same RDMA QP shall be used for the RDMA_READ operation(s) and the </span></p>
+<p style="top:664.3pt;left:175.2pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA_SEND operation. </span></p>
+</div>
+
+</section><section class="page" id="page-14">
+<h2>Page 14</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:218.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:540.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:300.4pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">14 </span></p>
+<img style="position:absolute;transform:matrix(.48140354,0,-0,.49904765,81.880008,93.80004)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADkAAAAVCAYAAAD8dkbIAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAOElEQVR4nO3PsQ0AIADDsP7/NDyBVKl4yB4nyfmg+gAkJCTkZPUB
+SEhIyMnqA5CQkJCT1QcgX3QBpciokBqQLpQAAAAASUVORK5CYII=">
+<p style="top:73.4pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:73.4pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Capsules </span></b></p>
+<p style="top:92.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The capsule size is fixed for Fabrics commands regardless of whether commands are submitted on an </span></p>
+<p style="top:104.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Admin Queue or an I/O Queue. The command capsule size is 64 bytes and the response capsule size is </span></p>
+<p style="top:115.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">16 bytes. </span></p>
+<p style="top:133.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The capsule size is fixed for the Admin Queue. The command capsule size is 64 bytes and the response </span></p>
+<p style="top:144.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">capsule size is 16 bytes. In-capsule data is not supported for the Admin Queue. </span></p>
+<p style="top:162.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Command capsules for I/O commands sent on I/O Queues may contain up to the I/O command capsule </span></p>
+<p style="top:173.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">size reported by the I/O Queue Command Capsule Supported Size (IOCCSZ) field multiplied by 16. The </span></p>
+<p style="top:185.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">response capsule size shall be 16 bytes and shall not contain in-capsule data. </span></p>
+<p style="top:202.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA Transport facilitates the use of separate locations for SGLs and data (refer to the Data and SGL </span></p>
+<p style="top:214.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Locations within a Command Capsule section in the NVM Express Base Specification). </span></p>
+<p style="top:238.0pt;left:145.7pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 9: RDMA Capsule Size and SGL Mapping </span></b></p>
+<p style="top:257.7pt;left:133.1pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Capsule Type </span></b></p>
+<p style="top:257.7pt;left:237.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Capsule Size (bytes) </span></b></p>
+<p style="top:257.7pt;left:337.3pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">SGL Type </span></b></p>
+<p style="top:268.8pt;left:99.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Fabrics and Admin Commands </span></p>
+<p style="top:268.8pt;left:276.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">64 </span></p>
+<p style="top:268.8pt;left:337.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Host-resident data buffer only. </span></p>
+<p style="top:279.9pt;left:99.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Fabrics and Admin Responses </span></p>
+<p style="top:279.9pt;left:276.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">16 </span></p>
+<p style="top:279.9pt;left:337.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">n/a </span></p>
+<p style="top:291.0pt;left:99.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">I/O Queue Command </span></p>
+<p style="top:291.0pt;left:255.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">IOCCSZ * 16 </span></p>
+<p style="top:291.0pt;left:337.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Host-resident data buffer or in-capsule data. </span></p>
+<p style="top:302.1pt;left:99.1pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">I/O Queue Response </span></p>
+<p style="top:302.1pt;left:276.5pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">16 </span></p>
+<p style="top:302.1pt;left:337.3pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">n/a </span></p>
+<p style="top:325.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Admin command data is transferred using host-resident data buffers specified in Keyed SGL Data Block </span></p>
+<p style="top:336.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">descriptor entries. I/O command data is transferred using host-resident data buffers specified in Keyed SGL </span></p>
+<p style="top:348.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Data Block descriptor entries or within the capsule. The RDMA Transport supports the SGL Data Block with </span></p>
+<p style="top:359.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Sub Type Offset, SGL Last Segment with Sub Type Offset, and Keyed SGL Data Block descriptors only. </span></p>
+<p style="top:371.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA Transport does not support SGLs in host memory; all SGLs shall be contained in the command </span></p>
+<p style="top:382.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">capsule. Fabrics and Admin commands have one Transport SGL Data Block descriptor or Keyed SGL Data </span></p>
+<p style="top:394.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Block descriptor (i.e., there are no SGL descriptors following the submission queue entry). I/O commands </span></p>
+<p style="top:405.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">may have more than one SGL descriptor. </span></p>
+<p style="top:423.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The controller shall set the SGL and Alignment Support (SGLAS) field in the SGLS field to 01b in the Identify </span></p>
+<p style="top:434.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Controller data structure (refer to the Identify Controller data structure in the NVM Express Base </span></p>
+<p style="top:446.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Specification) (i.e., the controller shall support SGLs and impose no alignment or granularity requirements </span></p>
+<p style="top:457.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">for data blocks). </span></p>
+<p style="top:475.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">There are SGL Descriptor Sub Type values that are specific to RDMA operation as defined in Figure 10. </span></p>
+<p style="top:498.9pt;left:174.3pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 10: SGL Descriptor Sub Types Specific to RDMA </span></b></p>
+<p style="top:518.7pt;left:90.7pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">SGL Descriptor </span></b></p>
+<p style="top:529.0pt;left:110.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Types </span></b></p>
+<p style="top:518.7pt;left:183.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">SGL Descriptor </span></b></p>
+<p style="top:529.0pt;left:195.8pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Sub Type </span></b></p>
+<p style="top:523.9pt;left:262.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Sub Type Description </span></b></p>
+<p style="top:540.2pt;left:118.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">All </span></p>
+<p style="top:540.2pt;left:198.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Ah to Eh </span></p>
+<p style="top:540.2pt;left:262.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:551.2pt;left:88.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">0h, 1h, 2h, 3h, 5h </span></p>
+<p style="top:551.2pt;left:210.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Fh </span></p>
+<p style="top:551.2pt;left:262.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<p style="top:572.7pt;left:77.7pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Keyed SGL Data Block </span></p>
+<p style="top:583.1pt;left:115.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">(4h) </span></p>
+<p style="top:577.9pt;left:210.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Fh </span></p>
+<p style="top:562.4pt;left:262.0pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Invalidate Key: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The host uses this SGL Descriptor Sub Type to </span></p>
+<p style="top:572.7pt;left:262.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">specify that the controller should remotely invalidate the RKEY. If the </span></p>
+<p style="top:583.1pt;left:262.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">controller does not support remote invalidate, then this SGL </span></p>
+<p style="top:593.4pt;left:262.0pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Descriptor Sub Type is ignored. </span></p>
+<p style="top:613.7pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.4 </span></b></p>
+<p style="top:613.7pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Keep Alive Model </span></b></p>
+<p style="top:634.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Keep Alive functionality is not supported by all RDMA Provider Types at the RDMA Transport layer. As a </span></p>
+<p style="top:645.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">result, the RDMA Transport requires the use of the Keep Alive Timer feature (refer to the Keep Alive section </span></p>
+<p style="top:657.2pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">in the NVM Express Base Specification). It is recommended that any RDMA provider level functionality be </span></p>
+<p style="top:668.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">disabled to avoid redundant and conflicting policies.</span><span style="font-family:Arial,sans-serif;font-size:11.0pt;color:#000000"> </span></p>
+<p style="top:686.2pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The RDMA Transport does not impose any limitations on the minimum and maximum Keep Alive Timeout </span></p>
+<p style="top:697.7pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">value. The minimum should be set large enough to account for any transient fabric interconnect failures </span></p>
+<p style="top:709.1pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">between the host and controller. </span></p>
+</div>
+
+</section><section class="page" id="page-15">
+<h2>Page 15</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:300.4pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">15 </span></p>
+<p style="top:73.4pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.5 </span></b></p>
+<p style="top:73.4pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Error Handling Model </span></b></p>
+<img style="position:absolute;transform:matrix(.48140354,0,-0,.49904765,81.880008,121.15999)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADkAAAAVCAYAAAD8dkbIAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAOElEQVR4nO3PsQ0AIADDsP7/NDyBVKl4yB4nyfmg+gAkJCTkZPUB
+SEhIyMnqA5CQkJCT1QcgX3QBpciokBqQLpQAAAAASUVORK5CYII=">
+<p style="top:93.9pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:93.9pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA Transport Errors </span></b></p>
+<p style="top:113.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Errors detected by the RDMA Transport may result in the termination of any command capsule transfer, </span></p>
+<p style="top:124.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">response capsule transfer, or data transfer, and may also result in the tear down of the RDMA QP(s). The </span></p>
+<p style="top:136.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA Transport may detect errors that are not directly associated with a capsule transfer or data transfer </span></p>
+<p style="top:147.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">(e.g., tear down of the RDMA QP due to connection loss, data corruption, or protection error). In the case </span></p>
+<p style="top:159.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">of a RDMA QP tear down, the RDMA Transport is responsible for terminating the RDMA QP, freeing up </span></p>
+<p style="top:170.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">any NVMe Transport resources, and then informing the NVMe layer about the termination and the </span></p>
+<p style="top:182.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">associated cause. </span></p>
+<p style="top:199.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The host and controller may detect connection loss at different times (refer to the Communication Loss </span></p>
+<p style="top:211.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Handling section in the NVM Express Base Specification). The host should not assume the controller has </span></p>
+<p style="top:222.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">detected connection loss if the RDMA Transport has terminated the RDMA QP (e.g., due to host-side </span></p>
+<p style="top:234.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">failures). </span></p>
+<p style="top:251.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Errors detected by the RDMA Transport during RDMA QP establishment are handled within the RDMA </span></p>
+<p style="top:263.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Transport and are not reported to the NVMe layer. These errors are described in Figure 11. </span></p>
+<p style="top:286.9pt;left:224.7pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Figure 11: RDMA Transport Errors </span></b></p>
+<p style="top:306.4pt;left:87.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Value </span></b></p>
+<p style="top:306.4pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Definition </span></b></p>
+<p style="top:317.3pt;left:94.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">1h </span></p>
+<p style="top:317.3pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Invalid Private Data Length: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The host sent an incorrect RDMA Private Data size.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:328.1pt;left:94.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">2h </span></p>
+<p style="top:328.1pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Invalid RECFMT:</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> The host sent an invalid RECFMT.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:339.0pt;left:94.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">3h </span></p>
+<p style="top:339.0pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Invalid QID: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The host sent an invalid QID.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:349.8pt;left:94.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">4h </span></p>
+<p style="top:349.8pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Invalid HSQSIZE</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">: The host sent an invalid HSQSIZE.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:360.6pt;left:94.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">5h </span></p>
+<p style="top:360.6pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Invalid HRQSIZE: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">host sent an invalid HRQSIZE.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:376.7pt;left:94.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">6h </span></p>
+<p style="top:371.6pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA No Resources</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">: The controller-side RDMA transport is unable to create the RDMA QP due to </span></p>
+<p style="top:381.9pt;left:132.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">lack of resources.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:392.8pt;left:94.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">7h </span></p>
+<p style="top:392.8pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Invalid IRD:</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> The host sent an invalid IRD value. </span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:403.6pt;left:94.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">8h </span></p>
+<p style="top:403.6pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Invalid ORD: </span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">The host sent an invalid ORD value.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:414.4pt;left:94.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">9h </span></p>
+<p style="top:414.4pt;left:132.6pt;line-height:9.0pt"><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">RDMA Invalid CNTLID:</span></b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> The host sent an invalid CNTLID value.</span><b><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000"> </span></b></p>
+<p style="top:425.3pt;left:79.8pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Ah to FFh </span></p>
+<p style="top:425.3pt;left:132.6pt;line-height:9.0pt"><span style="font-family:Arial,sans-serif;font-size:9.0pt;color:#000000">Reserved </span></p>
+<img style="position:absolute;transform:matrix(.48133336,0,-0,.49904765,80.600009,588.36007)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADwAAAAVCAYAAAAaX42MAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAANklEQVR4nO3PsREAMBDCMPZfOpnijwIV7q0keWPVB4CBgYGBgYF3
+qg8AAwMDAwMD71QfAL7sA7b451GkJYQwAAAAAElFTkSuQmCC">
+<p style="top:444.4pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:444.4pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA Provider Errors </span></b></p>
+<p style="top:463.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Errors detected by the RDMA provider are communicated to the local NVMe RDMA Transport through </span></p>
+<p style="top:475.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">implementation specific interfaces (e.g., RDMA Verbs). RDMA providers may have facilities to </span></p>
+<p style="top:486.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">communicate errors to the RDMA QP remote peer. Details of these facilities or their use is outside the </span></p>
+<p style="top:498.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">scope of this specification. Details on the types of errors and their associated identification encoding is </span></p>
+<p style="top:509.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">contained within the RDMA provider specifications. </span></p>
+<p style="top:530.3pt;left:72.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">3.6 </span></b></p>
+<p style="top:530.3pt;left:100.8pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Transport Specific Content </span></b></p>
+<img style="position:absolute;transform:matrix(.48140354,0,-0,.49904765,81.880008,730.28)" src="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAADkAAAAVCAYAAAD8dkbIAAAACXBIWXMAAA7EAAAO
+xAGVKw4bAAAAOElEQVR4nO3PsQ0AIADDsP7/NDyBVKl4yB4nyfmg+gAkJCTkZPUB
+SEhIyMnqA5CQkJCT1QcgX3QBpciokBqQLpQAAAAASUVORK5CYII=">
+<p style="top:550.8pt;left:94.2pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></b></p>
+<p style="top:550.8pt;left:108.0pt;line-height:10.0pt"><b><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Key Management </span></b></p>
+<p style="top:570.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">An RDMA Memory Key (RKEY) is an identifier that associates a data buffer in host memory with a registered </span></p>
+<p style="top:581.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">&#x201c;remote access enabled&#x201d; RDMA memory region or memory window on an RDMA NIC (RNIC) attached to </span></p>
+<p style="top:593.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">a host. The host NVMe RDMA transport software manages the creation of RKEYs, association of the </span></p>
+<p style="top:604.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RKEYs to data buffers, insertion of RKEYs into SGL entries, and invalidation of the RKEYs upon completion </span></p>
+<p style="top:616.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">of Fabrics, Admin, or I/O commands. Refer to the Scatter Gather List (SGL) section in the NVM Express </span></p>
+<p style="top:627.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Base Specification for the definition of the Keyed SGL Data Block descriptor. </span></p>
+<p style="top:645.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Commands that require data transfers between a host memory buffer and the controller shall use SGLs </span></p>
+<p style="top:656.8pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">that contain a full RDMA host address tuple consisting of an RKEY, offset, and length. The host NVMe </span></p>
+<p style="top:668.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA transport is responsible for allocating this tuple by registering the associated data buffers with the </span></p>
+<p style="top:679.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">appropriate RNIC to produce the RKEY and then subsequently inserting the RKEY, offset, and length into </span></p>
+<p style="top:691.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">the SGL entries associated with the command. The same RKEY may be used in multiple SGL entries </span></p>
+</div>
+
+</section><section class="page" id="page-16">
+<h2>Page 16</h2>
+<div id="page0" style="width:612.0pt;height:792.0pt">
+<p style="top:43.4pt;left:218.7pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">NVM Express</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> NVMe</span><sup><span style="font-family:Arial,sans-serif;font-size:6.5pt;color:#000000">&#xae;</span></sup><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> over RDMA Transport Specification, Revision 1.2 </span></p>
+<p style="top:60.9pt;left:540.1pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:746.0pt;left:300.4pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">16 </span></p>
+<p style="top:73.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">associated with the same Fabrics, Admin, or I/O command. The RKEY shall be invalidated only after all </span></p>
+<p style="top:84.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">RDMA_READ or RDMA_WRITE operations have been completed that use the RKEY. </span></p>
+<p style="top:102.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The host RDMA transport software selects one of two methods to invalidate the RKEY: local invalidate or </span></p>
+<p style="top:113.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">remote invalidate. To indicate a remote invalidate, the host sets the SGL Descriptor Sub Type field in the </span></p>
+<p style="top:125.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Keyed SGL Data Block descriptor to Fh (refer to Figure 10). If the controller RDMA transport does not </span></p>
+<p style="top:136.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">support remote invalidate, then the host&#x2019;s request for remote invalidation is ignored.</span><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000"> </span></p>
+<p style="top:154.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The controller RDMA transport may or may not honor the remote invalidate request. If honored, the </span></p>
+<p style="top:165.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">controller RDMA transport invalidates the RKEY by using the RDMA_SEND_INVALIDATE operation to </span></p>
+<p style="top:177.3pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">return the capsule response. If the command capsule contains multiple SGL entries with the SGL Descriptor </span></p>
+<p style="top:188.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Sub Type field in the Keyed SGL Data Block descriptor set to Invalidate Key (i.e., Fh), the controller RDMA </span></p>
+<p style="top:200.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Transport shall only invalidate the RKEY in the last Keyed SGL Data Block descriptor. </span></p>
+<p style="top:217.9pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">The host RDMA transport shall check the RDMA Receive Queue to determine if the RDMA_SEND_ </span></p>
+<p style="top:229.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">INVALIDATE was received and check the value of the RKEY that was invalidated. If the controller RDMA </span></p>
+<p style="top:241.0pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">Transport did not invalidate the RKEY as requested, the host is responsible for invalidating the RKEY using </span></p>
+<p style="top:252.4pt;left:72.0pt;line-height:10.0pt"><span style="font-family:Arial,sans-serif;font-size:10.0pt;color:#000000">a local invalidate operation. </span></p>
+</div>
+
+</section>
+</main>
+</body>
+</html>

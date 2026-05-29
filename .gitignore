@@ -1,0 +1,25 @@
+# Local PDF source files: keep locally, do not push to GitHub
+spec_pdfs/*.pdf
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+.vscode/
+
+# Keep parsed HTML outputs tracked in Git
+!output/**/*.html
+!output/*.html
+
+# Keep manifests tracked
+!spec_pdfs/manifest.csv
